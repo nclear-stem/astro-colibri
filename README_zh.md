@@ -1,0 +1,172 @@
+# Astro-Colibri 天文 REPL 框架
+
+<!--截图 -->
+
+<div align="center">
+
+# Astro-Colibri
+
+An interactive astronomical REPL system
+
+<img src="./docs/screenshots/repl.png" width="800">
+
+<img src="./docs/screenshots/tui.png" width="800">
+
+</div>
+
+交互式科学 Shell 环境，用于查询、浏览、分析和导出天文暂现源事件数据，采用混合 REPL/TUI 界面。
+
+<!--状态徽章 -->
+![Python](https://img.shields.io/badge/python-3.12+-blue)
+![Tests](https://img.shields.io/badge/tests-31%20passing-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+**版本:** 0.3.0 | **Python:** 3.12+ | **测试:** 31/31 全部通过
+
+---
+
+## 快速开始
+
+```bash
+# 1. 创建环境
+conda create -n acolibri python=3.12 -y
+conda activate acolibri
+
+# 2. 安装
+pip install /path/to/astro_Colibri
+
+# 3. 启动 REPL
+acolibri
+
+# 或使用一次性命令
+acolibri update --days 30
+acolibri stats
+acolibri tree
+```
+
+> 详细安装说明见 [docs/SETUP_zh.md](docs/SETUP_zh.md) 或 [docs/SETUP_en.md](docs/SETUP_en.md)。
+
+---
+
+## REPL 命令
+
+| 命令 | 说明 |
+|------|------|
+| `schema` | 浏览事件类型、观测站、仪器分类 |
+| `stats` | 高级事件统计分布 |
+| `list [type]` | 浏览缓存事件，可按类型筛选 |
+| `show <name>` | 显示一个事件的完整字段信息 |
+| `tree` | 缓存事件的分类树 |
+| `update` | 从 Astro-COLIBRI API 拉取最新事件 |
+| `filter` | 按类型/观测站/仪器/名称筛选事件 |
+| `export` | 导出事件为 XML 或 JSON |
+| `save` | 保存指定事件到磁盘 |
+| `cone-search` | 按 RA/Dec/半径进行天文锥形搜索 |
+| `observer` | 管理观测站位置设置 |
+| `query` | 科学工作流：筛选 + 导出管道 |
+| `bg` | 后台异步更新任务 |
+| `tui` | 启动 Textual TUI（schema / stats / list） |
+| `log` / `history` | 查看会话日志或浏览历史日志 |
+| `help` / `?` | 列出所有命令及说明 |
+| `quit` | 退出 REPL |
+
+> 每个命令的详细用法见 [docs/USAGE_zh.md](docs/USAGE_zh.md) 或 [docs/USAGE_en.md](docs/USAGE_en.md)。
+
+---
+
+## 功能总览
+
+| 类别 | 功能 |
+|------|------|
+| **REPL** | 模式切换 Shell、上下文提示符、`FileHistory`、`AutoSuggest`、`WordCompleter` |
+| **数据** | 50+ 字段事件模型、分类体系（类型/观测站/仪器） |
+| **筛选** | `AND`/`OR`/`NOT` 运算符、筛选管道（保存/加载/列表）、6 种筛选函数 |
+| **渲染** | Rich 表格、面板、统计图表（月度柱状图、百分比、天区覆盖）、ASCII 横幅 |
+| **导出** | XML（`ElementTree` + 美化）、JSON、筛选后导出、批量保存 |
+| **TUI** | Textual 8.x：5 个屏幕、DataTable 斑马条纹、剪贴板复制（单行/全部） |
+| **API** | 同步 + 异步 HTTP、锥形搜索、UID 验证、后台任务 |
+| **持久化** | JSON 缓存、会话日志（`.json` + `.log`）、已保存筛选、观测站位置 |
+| **可扩展** | 插件系统（自动发现）、3 个扩展钩子（`on_startup`、`before_command`、`after_command`） |
+
+---
+
+## 项目结构
+
+```
+astro_Colibri/
+├── src/acolibri/         # 源码包（19 模块，266/266 已注释）
+│   ├── cli.py            # Typer CLI 入口
+│   ├── shell.py          # REPL 内核（AstroShell）
+│   ├── models.py         # 事件数据模型（Event 数据类）
+│   ├── filters.py        # 筛选系统（EventFilter + 工厂函数）
+│   ├── client.py         # API 客户端（同步 + 异步、锥形搜索）
+│   ├── renderers.py      # Rich 终端渲染（15 个函数）
+│   ├── export.py         # XML/JSON 导出
+│   ├── storage.py        # 缓存、会话日志、已保存筛选
+│   ├── observer.py       # 观测站位置管理
+│   ├── taxonomy.py       # 分类体系构建器
+│   ├── plugin.py         # 插件架构（Plugin + PluginManager）
+│   ├── util.py           # 共享工具函数
+│   ├── tui.py            # Textual TUI（5 个屏幕、40 个 docstring）
+│   ├── tui_runner.py     # TUI 子进程启动器
+│   ├── commands.py       # 命令注册表
+│   ├── classifier.py     # 事件分类
+│   ├── _paths.py         # 路径解析（DATA_DIR、PROJECT_ROOT）
+│   ├── __init__.py       # 包初始化（__version__）
+│   └── __main__.py       # python -m 入口
+├── tests/                # 31 个单元测试（全部通过）
+├── docs/                 # 双语文档（14 个文件）
+├── data/                 # 运行时数据（缓存、日志、筛选）
+├── Makefile              # install / test / lint / typecheck / clean
+├── pyproject.toml        # 构建配置、依赖、元数据
+└── .env.example          # COLIBRI_UID 环境变量模板
+```
+
+---
+
+## 文档
+
+| 文档 | English | 中文 | 说明 |
+|------|---------|------|------|
+| 使用手册 | [USAGE_en.md](docs/USAGE_en.md) | [USAGE_zh.md](docs/USAGE_zh.md) | 所有命令的详细用法示例 |
+| 搭建指南 | [SETUP_en.md](docs/SETUP_en.md) | [SETUP_zh.md](docs/SETUP_zh.md) | 环境搭建与安装 |
+| 项目状态 | [CURRENT_STATE_en.md](docs/CURRENT_STATE_en.md) | [CURRENT_STATE_zh.md](docs/CURRENT_STATE_zh.md) | 项目状态、架构、测试结果 |
+| 规格说明 | [document_en.md](docs/document_en.md) | [document_zh.md](docs/document_zh.md) | 原始设计规格 |
+| 开发记录 | [process_en.md](docs/process_en.md) | [process_zh.md](docs/process_zh.md) | 8 阶段开发路线图 |
+| 未来计划 | [TODO_en.md](docs/TODO_en.md) | [TODO_zh.md](docs/TODO_zh.md) | 短/中/长期计划 |
+| API 凭证 | [API_en.markdown](docs/API_en.markdown) | [API_zh.md](docs/API_zh.md) | UID 设置 |
+
+---
+
+## 开发
+
+```bash
+make install-dev     # 安装开发依赖（pytest、ruff）
+make test            # 运行 31 个单元测试
+make lint            # 代码风格检查（ruff）
+make typecheck       # 类型注释检查（mypy）
+make clean           # 清理构建产物
+```
+
+---
+
+## 依赖
+
+| 包 | 最低版本 | 用途 |
+|----|---------|------|
+| `typer` | 0.15 | CLI 框架 |
+| `prompt-toolkit` | 3.0 | REPL 提示符、历史、自动补全 |
+| `rich` | 13.0 | 终端渲染（表格、面板、颜色） |
+| `textual` | 2.0 | TUI 界面 |
+| `requests` | 2.32 | 同步 HTTP API 客户端 |
+| `aiohttp` | 3.10 | 异步 HTTP（后台任务） |
+
+---
+
+## 架构要点
+
+- **`src/` 布局**（PEP 517/518）— 标准现代 Python 打包
+- **同步 REPL** — async 仅用于网络/后台操作
+- **TUI 子进程** — 通过 `os.forkpty()` 隔离运行，带有 SIGWINCH 转发，避免终端挂死
+- **关注点分离** — `renderers.py`（显示）/ `shell.py`（路由）/ `models.py`（数据）
+- **100% docstring 覆盖** — 266/266 个函数、类、模块均已注释

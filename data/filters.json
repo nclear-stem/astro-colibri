@@ -1,0 +1,4351 @@
+{
+  "type": "AndSpecification",
+  "specs": [
+    {
+      "type": "OrSpecification",
+      "specs": [
+        {
+          "type": "AndSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "Swift",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "OrSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "instrument",
+                  "typeField": "string",
+                  "value": "BAT",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "instrument",
+                  "typeField": "string",
+                  "value": "BAT-GUANO",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "instrument",
+                  "typeField": "string",
+                  "value": "XRT",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "instrument",
+                  "typeField": "string",
+                  "value": "UVOT",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "instrument",
+                  "typeField": "string",
+                  "value": "",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "AndSpecification",
+          "specs": [
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "observatory",
+                  "typeField": "string",
+                  "value": "svom",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "!=",
+                  "field": "confidential_observatory",
+                  "typeField": "string",
+                  "value": "svom",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "OrSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "instrument",
+                  "typeField": "string",
+                  "value": "GRM",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "instrument",
+                  "typeField": "string",
+                  "value": "ECLAIRs",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "instrument",
+                  "typeField": "string",
+                  "value": "MXT",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "instrument",
+                  "typeField": "string",
+                  "value": "VT",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "instrument",
+                  "typeField": "string",
+                  "value": "",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "AndSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "svom",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "confidential_observatory",
+              "typeField": "string",
+              "value": "svom",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "AndSpecification",
+          "specs": [
+            {
+              "type": "ContainsSpecification",
+              "value": "einstein",
+              "field": "observatory",
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "OrSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "instrument",
+                  "typeField": "string",
+                  "value": "WXT",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "instrument",
+                  "typeField": "string",
+                  "value": "FXT",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "instrument",
+                  "typeField": "string",
+                  "value": "",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "OrSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "tilepy",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "observatory",
+                  "typeField": "string",
+                  "value": "fermi",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "OrSpecification",
+                  "specs": [
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "==",
+                      "field": "instrument",
+                      "typeField": "string",
+                      "value": "GBM",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "==",
+                      "field": "instrument",
+                      "typeField": "string",
+                      "value": "GBM-BALROG",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "==",
+                      "field": "instrument",
+                      "typeField": "string",
+                      "value": "LAT",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "==",
+                      "field": "instrument",
+                      "typeField": "string",
+                      "value": "",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    }
+                  ],
+                  "isActivated": true,
+                  "defaultState": false
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "AndSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "FlaapLUC",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": ">",
+              "field": "significance",
+              "typeField": "float",
+              "value": "5.0",
+              "isActivated": true,
+              "defaultState": true,
+              "arrayIndex": null
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "FieldSpecification",
+          "operation": "==",
+          "field": "observatory",
+          "typeField": "string",
+          "value": "FLaapLUC@HESS",
+          "isActivated": true,
+          "defaultState": false,
+          "arrayIndex": null
+        },
+        {
+          "type": "OrSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "AMON",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "BOOM",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "GECAM",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "HAWC",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "Integral",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "custom",
+              "isActivated": false,
+              "defaultState": false,
+              "arrayIndex": null
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "OrSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "tilepy",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "observatory",
+                  "typeField": "string",
+                  "value": "icecube",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "NotSpecification",
+                  "spec": {
+                    "type": "FieldSpecification",
+                    "operation": "==",
+                    "field": "type",
+                    "typeField": "string",
+                    "value": "IceCat",
+                    "isActivated": true,
+                    "defaultState": false,
+                    "arrayIndex": null
+                  },
+                  "isActivated": true,
+                  "defaultState": false
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "OrSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "tilepy",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "lvc",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "lvk",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "OrSpecification",
+          "specs": [
+            {
+              "type": "OrSpecification",
+              "specs": [
+                {
+                  "type": "ContainsSpecification",
+                  "value": "CRAFT",
+                  "field": "observatory",
+                  "isActivated": true,
+                  "defaultState": false
+                },
+                {
+                  "type": "ContainsSpecification",
+                  "value": "ASKAP",
+                  "field": "observatory",
+                  "isActivated": true,
+                  "defaultState": false
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "ContainsSpecification",
+              "value": "ATCA",
+              "field": "observatory",
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "ContainsSpecification",
+              "value": "CHIME",
+              "field": "observatory",
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "ContainsSpecification",
+              "value": "DSA",
+              "field": "observatory",
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "FAST",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "ContainsSpecification",
+              "value": "LOFAR",
+              "field": "observatory",
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "ContainsSpecification",
+              "value": "MeerKAT",
+              "field": "observatory",
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "ContainsSpecification",
+              "value": "Parkes",
+              "field": "observatory",
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "ContainsSpecification",
+              "value": "VLA",
+              "field": "observatory",
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "OrSpecification",
+              "specs": [
+                {
+                  "type": "ContainsSpecification",
+                  "value": "PUMA",
+                  "field": "observatory",
+                  "isActivated": true,
+                  "defaultState": false
+                },
+                {
+                  "type": "ContainsSpecification",
+                  "value": "WSRT",
+                  "field": "observatory",
+                  "isActivated": true,
+                  "defaultState": false
+                },
+                {
+                  "type": "ContainsSpecification",
+                  "value": "GBT",
+                  "field": "observatory",
+                  "isActivated": true,
+                  "defaultState": false
+                },
+                {
+                  "type": "ContainsSpecification",
+                  "value": "MWA",
+                  "field": "observatory",
+                  "isActivated": true,
+                  "defaultState": false
+                },
+                {
+                  "type": "ContainsSpecification",
+                  "value": "GMRT",
+                  "field": "observatory",
+                  "isActivated": true,
+                  "defaultState": false
+                },
+                {
+                  "type": "ContainsSpecification",
+                  "value": "UTMOST",
+                  "field": "observatory",
+                  "isActivated": true,
+                  "defaultState": false
+                },
+                {
+                  "type": "ContainsSpecification",
+                  "value": "Apertif",
+                  "field": "observatory",
+                  "isActivated": true,
+                  "defaultState": false
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "custom",
+              "isActivated": false,
+              "defaultState": false,
+              "arrayIndex": null
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "OrSpecification",
+          "specs": [
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "observatory",
+                  "typeField": "string",
+                  "value": "icecube",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "type",
+                  "typeField": "string",
+                  "value": "IceCat",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "4FGL",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "SGR/AXP",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "HMXB",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "LMXB",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "TeVCat",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "AndSpecification",
+          "specs": [
+            {
+              "type": "NotSpecification",
+              "spec": {
+                "type": "OrSpecification",
+                "specs": [
+                  {
+                    "type": "FieldSpecification",
+                    "operation": "==",
+                    "field": "observatory",
+                    "typeField": "string",
+                    "value": "Swift",
+                    "isActivated": true,
+                    "defaultState": true,
+                    "arrayIndex": null
+                  },
+                  {
+                    "type": "FieldSpecification",
+                    "operation": "==",
+                    "field": "observatory",
+                    "typeField": "string",
+                    "value": "SVOM_public",
+                    "isActivated": true,
+                    "defaultState": true,
+                    "arrayIndex": null
+                  },
+                  {
+                    "type": "FieldSpecification",
+                    "operation": "==",
+                    "field": "observatory",
+                    "typeField": "string",
+                    "value": "SVOM",
+                    "isActivated": true,
+                    "defaultState": true,
+                    "arrayIndex": null
+                  },
+                  {
+                    "type": "AndSpecification",
+                    "specs": [
+                      {
+                        "type": "AndSpecification",
+                        "specs": [
+                          {
+                            "type": "ContainsSpecification",
+                            "value": "einstein",
+                            "field": "observatory",
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          {
+                            "type": "OrSpecification",
+                            "specs": [
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "instrument",
+                                "typeField": "string",
+                                "value": "WXT",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              },
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "instrument",
+                                "typeField": "string",
+                                "value": "FXT",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              },
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "instrument",
+                                "typeField": "string",
+                                "value": "",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              }
+                            ],
+                            "isActivated": true,
+                            "defaultState": false
+                          }
+                        ],
+                        "isActivated": true,
+                        "defaultState": false
+                      }
+                    ],
+                    "isActivated": true,
+                    "defaultState": false
+                  },
+                  {
+                    "type": "FieldSpecification",
+                    "operation": "==",
+                    "field": "observatory",
+                    "typeField": "string",
+                    "value": "Fermi",
+                    "isActivated": true,
+                    "defaultState": true,
+                    "arrayIndex": null
+                  },
+                  {
+                    "type": "FieldSpecification",
+                    "operation": "==",
+                    "field": "observatory",
+                    "typeField": "string",
+                    "value": "FLaapLUC",
+                    "isActivated": true,
+                    "defaultState": true,
+                    "arrayIndex": null
+                  },
+                  {
+                    "type": "AndSpecification",
+                    "specs": [
+                      {
+                        "type": "FieldSpecification",
+                        "operation": "==",
+                        "field": "observatory",
+                        "typeField": "string",
+                        "value": "FLaapLUC@HESS",
+                        "isActivated": true,
+                        "defaultState": false,
+                        "arrayIndex": null
+                      }
+                    ],
+                    "isActivated": true,
+                    "defaultState": false
+                  },
+                  {
+                    "type": "AndSpecification",
+                    "specs": [
+                      {
+                        "type": "OrSpecification",
+                        "specs": [
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "AMON",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "BOOM",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "GECAM",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "HAWC",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "Integral",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "custom",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          }
+                        ],
+                        "isActivated": true,
+                        "defaultState": false
+                      }
+                    ],
+                    "isActivated": true,
+                    "defaultState": false
+                  },
+                  {
+                    "type": "AndSpecification",
+                    "specs": [
+                      {
+                        "type": "OrSpecification",
+                        "specs": [
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "type",
+                            "typeField": "string",
+                            "value": "tilepy",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "AndSpecification",
+                            "specs": [
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "observatory",
+                                "typeField": "string",
+                                "value": "icecube",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              },
+                              {
+                                "type": "NotSpecification",
+                                "spec": {
+                                  "type": "FieldSpecification",
+                                  "operation": "==",
+                                  "field": "type",
+                                  "typeField": "string",
+                                  "value": "IceCat",
+                                  "isActivated": true,
+                                  "defaultState": false,
+                                  "arrayIndex": null
+                                },
+                                "isActivated": true,
+                                "defaultState": false
+                              }
+                            ],
+                            "isActivated": true,
+                            "defaultState": false
+                          }
+                        ],
+                        "isActivated": true,
+                        "defaultState": false
+                      }
+                    ],
+                    "isActivated": true,
+                    "defaultState": false
+                  },
+                  {
+                    "type": "AndSpecification",
+                    "specs": [
+                      {
+                        "type": "OrSpecification",
+                        "specs": [
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "type",
+                            "typeField": "string",
+                            "value": "tilepy",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "lvc",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "lvk",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          }
+                        ],
+                        "isActivated": true,
+                        "defaultState": false
+                      }
+                    ],
+                    "isActivated": true,
+                    "defaultState": false
+                  },
+                  {
+                    "type": "AndSpecification",
+                    "specs": [
+                      {
+                        "type": "OrSpecification",
+                        "specs": [
+                          {
+                            "type": "OrSpecification",
+                            "specs": [
+                              {
+                                "type": "ContainsSpecification",
+                                "value": "CRAFT",
+                                "field": "observatory",
+                                "isActivated": true,
+                                "defaultState": false
+                              },
+                              {
+                                "type": "ContainsSpecification",
+                                "value": "ASKAP",
+                                "field": "observatory",
+                                "isActivated": true,
+                                "defaultState": false
+                              }
+                            ],
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          {
+                            "type": "ContainsSpecification",
+                            "value": "ATCA",
+                            "field": "observatory",
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          {
+                            "type": "ContainsSpecification",
+                            "value": "CHIME",
+                            "field": "observatory",
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          {
+                            "type": "ContainsSpecification",
+                            "value": "DSA",
+                            "field": "observatory",
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "FAST",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "ContainsSpecification",
+                            "value": "LOFAR",
+                            "field": "observatory",
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          {
+                            "type": "ContainsSpecification",
+                            "value": "MeerKAT",
+                            "field": "observatory",
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          {
+                            "type": "ContainsSpecification",
+                            "value": "Parkes",
+                            "field": "observatory",
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          {
+                            "type": "ContainsSpecification",
+                            "value": "VLA",
+                            "field": "observatory",
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          {
+                            "type": "OrSpecification",
+                            "specs": [
+                              {
+                                "type": "ContainsSpecification",
+                                "value": "PUMA",
+                                "field": "observatory",
+                                "isActivated": true,
+                                "defaultState": false
+                              },
+                              {
+                                "type": "ContainsSpecification",
+                                "value": "WSRT",
+                                "field": "observatory",
+                                "isActivated": true,
+                                "defaultState": false
+                              },
+                              {
+                                "type": "ContainsSpecification",
+                                "value": "GBT",
+                                "field": "observatory",
+                                "isActivated": true,
+                                "defaultState": false
+                              },
+                              {
+                                "type": "ContainsSpecification",
+                                "value": "MWA",
+                                "field": "observatory",
+                                "isActivated": true,
+                                "defaultState": false
+                              },
+                              {
+                                "type": "ContainsSpecification",
+                                "value": "GMRT",
+                                "field": "observatory",
+                                "isActivated": true,
+                                "defaultState": false
+                              },
+                              {
+                                "type": "ContainsSpecification",
+                                "value": "UTMOST",
+                                "field": "observatory",
+                                "isActivated": true,
+                                "defaultState": false
+                              },
+                              {
+                                "type": "ContainsSpecification",
+                                "value": "Apertif",
+                                "field": "observatory",
+                                "isActivated": true,
+                                "defaultState": false
+                              }
+                            ],
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "custom",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          }
+                        ],
+                        "isActivated": true,
+                        "defaultState": false
+                      }
+                    ],
+                    "isActivated": true,
+                    "defaultState": false
+                  },
+                  {
+                    "type": "AndSpecification",
+                    "specs": [
+                      {
+                        "type": "OrSpecification",
+                        "specs": [
+                          {
+                            "type": "AndSpecification",
+                            "specs": [
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "observatory",
+                                "typeField": "string",
+                                "value": "icecube",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              },
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "type",
+                                "typeField": "string",
+                                "value": "IceCat",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              }
+                            ],
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "4FGL",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "SGR/AXP",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "HMXB",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "LMXB",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "TeVCat",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          }
+                        ],
+                        "isActivated": true,
+                        "defaultState": false
+                      }
+                    ],
+                    "isActivated": true,
+                    "defaultState": false
+                  }
+                ],
+                "isActivated": true,
+                "defaultState": false
+              },
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "OrSpecification",
+              "specs": [
+                {
+                  "type": "NotSpecification",
+                  "spec": {
+                    "type": "AndSpecification",
+                    "specs": [
+                      {
+                        "type": "OrSpecification",
+                        "specs": [
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "ATLAS",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "Gaia",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "LAST",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "OrSpecification",
+                            "specs": [
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "observatory",
+                                "typeField": "string",
+                                "value": "LSST",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              },
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "observatory",
+                                "typeField": "string",
+                                "value": "Rubin",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              }
+                            ],
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          {
+                            "type": "ContainsSpecification",
+                            "value": "MASTER",
+                            "field": "observatory",
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "Pan-STARRS",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "ZTF",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "observatory",
+                            "typeField": "string",
+                            "value": "custom",
+                            "isActivated": false,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          }
+                        ],
+                        "isActivated": true,
+                        "defaultState": false
+                      }
+                    ],
+                    "isActivated": true,
+                    "defaultState": false
+                  },
+                  "isActivated": true,
+                  "defaultState": false
+                },
+                {
+                  "type": "AndSpecification",
+                  "specs": [
+                    {
+                      "type": "OrSpecification",
+                      "specs": [
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "observatory",
+                          "typeField": "string",
+                          "value": "ATLAS",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "observatory",
+                          "typeField": "string",
+                          "value": "Gaia",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "observatory",
+                          "typeField": "string",
+                          "value": "LAST",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "OrSpecification",
+                          "specs": [
+                            {
+                              "type": "FieldSpecification",
+                              "operation": "==",
+                              "field": "observatory",
+                              "typeField": "string",
+                              "value": "LSST",
+                              "isActivated": true,
+                              "defaultState": false,
+                              "arrayIndex": null
+                            },
+                            {
+                              "type": "FieldSpecification",
+                              "operation": "==",
+                              "field": "observatory",
+                              "typeField": "string",
+                              "value": "Rubin",
+                              "isActivated": true,
+                              "defaultState": false,
+                              "arrayIndex": null
+                            }
+                          ],
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "ContainsSpecification",
+                          "value": "MASTER",
+                          "field": "observatory",
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "observatory",
+                          "typeField": "string",
+                          "value": "Pan-STARRS",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "observatory",
+                          "typeField": "string",
+                          "value": "ZTF",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "observatory",
+                          "typeField": "string",
+                          "value": "custom",
+                          "isActivated": false,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    }
+                  ],
+                  "isActivated": true,
+                  "defaultState": false
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        }
+      ],
+      "isActivated": true,
+      "defaultState": false
+    },
+    {
+      "type": "OrSpecification",
+      "specs": [
+        {
+          "type": "AndSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "frb",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "NumericStringSpecification",
+              "operation": "<=",
+              "field": "dm",
+              "value": "300",
+              "isActivated": true,
+              "defaultState": true
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "AndSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "ot",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "<=",
+              "field": "transient_flux",
+              "typeField": "float",
+              "value": "18.0",
+              "isActivated": true,
+              "defaultState": true,
+              "arrayIndex": null
+            },
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "<=",
+                  "field": "photometry.*.last.time",
+                  "typeField": "maps_days_since_latest_date",
+                  "value": "7",
+                  "isActivated": false,
+                  "defaultState": true,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "AndSpecification",
+                  "specs": [
+                    {
+                      "type": "OrSpecification",
+                      "specs": [
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.ztf_g.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.ztf_r.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.atlas_o.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.atlas_c.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.asas-sn_g.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.asas-sn_V.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    }
+                  ],
+                  "isActivated": true,
+                  "defaultState": false
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "AndSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "ot_other",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "<=",
+                  "field": "transient_flux",
+                  "typeField": "float",
+                  "value": "30.0",
+                  "isActivated": true,
+                  "defaultState": true,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "OrSpecification",
+                  "specs": [
+                    {
+                      "type": "NotSpecification",
+                      "spec": {
+                        "type": "OrSpecification",
+                        "specs": [
+                          {
+                            "type": "OrSpecification",
+                            "specs": [
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "classification",
+                                "typeField": "string",
+                                "value": "nova",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              },
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "classification",
+                                "typeField": "string",
+                                "value": "LRN",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              }
+                            ],
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "classification",
+                            "typeField": "string",
+                            "value": "CV",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "classification",
+                            "typeField": "string",
+                            "value": "galaxy",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "OrSpecification",
+                            "specs": [
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "classification",
+                                "typeField": "string",
+                                "value": "TDE",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              },
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "classification",
+                                "typeField": "string",
+                                "value": "TDE-He",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              },
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "classification",
+                                "typeField": "string",
+                                "value": "TDE-H",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              },
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "classification",
+                                "typeField": "string",
+                                "value": "TDE-H-He",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              },
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "classification",
+                                "typeField": "string",
+                                "value": "TDE-featureless",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              }
+                            ],
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          {
+                            "type": "OrSpecification",
+                            "specs": [
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "classification",
+                                "typeField": "string",
+                                "value": "Varstar",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              },
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "classification",
+                                "typeField": "string",
+                                "value": "M dwarf",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              },
+                              {
+                                "type": "ContainsSpecification",
+                                "value": "WC",
+                                "field": "classification",
+                                "isActivated": true,
+                                "defaultState": false
+                              }
+                            ],
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "classification",
+                            "typeField": "string",
+                            "value": "Afterglow",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "OrSpecification",
+                            "specs": [
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "classification",
+                                "typeField": "string",
+                                "value": "QSO",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              },
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "classification",
+                                "typeField": "string",
+                                "value": "blazar",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              },
+                              {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "classification",
+                                "typeField": "string",
+                                "value": "AGN",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              }
+                            ],
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "classification",
+                            "typeField": "string",
+                            "value": "Kilonova",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "classification",
+                            "typeField": "string",
+                            "value": "FBOT",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          }
+                        ],
+                        "isActivated": true,
+                        "defaultState": false
+                      },
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "OrSpecification",
+                      "specs": [
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "classification",
+                          "typeField": "string",
+                          "value": "nova",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "classification",
+                          "typeField": "string",
+                          "value": "LRN",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "OrSpecification",
+                      "specs": [
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "classification",
+                          "typeField": "string",
+                          "value": "TDE",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "classification",
+                          "typeField": "string",
+                          "value": "TDE-He",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "classification",
+                          "typeField": "string",
+                          "value": "TDE-H",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "classification",
+                          "typeField": "string",
+                          "value": "TDE-H-He",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "classification",
+                          "typeField": "string",
+                          "value": "TDE-featureless",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "==",
+                      "field": "classification",
+                      "typeField": "string",
+                      "value": "CV",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "OrSpecification",
+                      "specs": [
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "classification",
+                          "typeField": "string",
+                          "value": "Varstar",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "classification",
+                          "typeField": "string",
+                          "value": "M dwarf",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "ContainsSpecification",
+                          "value": "WC",
+                          "field": "classification",
+                          "isActivated": true,
+                          "defaultState": false
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "OrSpecification",
+                      "specs": [
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "classification",
+                          "typeField": "string",
+                          "value": "QSO",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "classification",
+                          "typeField": "string",
+                          "value": "Blazar",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "classification",
+                          "typeField": "string",
+                          "value": "AGN",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "==",
+                      "field": "classification",
+                      "typeField": "string",
+                      "value": "galaxy",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "==",
+                      "field": "classification",
+                      "typeField": "string",
+                      "value": "FBOT",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "==",
+                      "field": "classification",
+                      "typeField": "string",
+                      "value": "Kilonova",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "==",
+                      "field": "classification",
+                      "typeField": "string",
+                      "value": "Afterglow",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    }
+                  ],
+                  "isActivated": true,
+                  "defaultState": false
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "<=",
+                  "field": "photometry.*.last.time",
+                  "typeField": "maps_days_since_latest_date",
+                  "value": "7",
+                  "isActivated": false,
+                  "defaultState": true,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "AndSpecification",
+                  "specs": [
+                    {
+                      "type": "OrSpecification",
+                      "specs": [
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.ztf_g.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.ztf_r.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.atlas_o.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.atlas_c.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.asas-sn_g.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.asas-sn_V.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    }
+                  ],
+                  "isActivated": true,
+                  "defaultState": false
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "AndSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "ot_sn",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "<=",
+                  "field": "transient_flux",
+                  "typeField": "float",
+                  "value": "30.0",
+                  "isActivated": true,
+                  "defaultState": true,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "OrSpecification",
+                  "specs": [
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "!=",
+                      "field": "type",
+                      "typeField": "string",
+                      "value": "ot_sn",
+                      "isActivated": false,
+                      "defaultState": true,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "AndSpecification",
+                      "specs": [
+                        {
+                          "type": "ContainsSpecification",
+                          "value": "SN Ia",
+                          "field": "classification",
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.01",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": ">",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.0",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "AndSpecification",
+                      "specs": [
+                        {
+                          "type": "ContainsSpecification",
+                          "value": "SN Ib",
+                          "field": "classification",
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.0087",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": ">",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.0",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "AndSpecification",
+                      "specs": [
+                        {
+                          "type": "AndSpecification",
+                          "specs": [
+                            {
+                              "type": "ContainsSpecification",
+                              "value": "SN Ic",
+                              "field": "classification",
+                              "isActivated": true,
+                              "defaultState": false
+                            },
+                            {
+                              "type": "NotSpecification",
+                              "spec": {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "classification",
+                                "typeField": "string",
+                                "value": "SN Ic-BL",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              },
+                              "isActivated": true,
+                              "defaultState": false
+                            }
+                          ],
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.01",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": ">",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.0",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "AndSpecification",
+                      "specs": [
+                        {
+                          "type": "ContainsSpecification",
+                          "value": "SN Ic-BL",
+                          "field": "classification",
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.0116",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": ">",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.0",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "AndSpecification",
+                      "specs": [
+                        {
+                          "type": "AndSpecification",
+                          "specs": [
+                            {
+                              "type": "ContainsSpecification",
+                              "value": "SN II",
+                              "field": "classification",
+                              "isActivated": true,
+                              "defaultState": false
+                            },
+                            {
+                              "type": "NotSpecification",
+                              "spec": {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "classification",
+                                "typeField": "string",
+                                "value": "SN IIb",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              },
+                              "isActivated": true,
+                              "defaultState": false
+                            },
+                            {
+                              "type": "NotSpecification",
+                              "spec": {
+                                "type": "FieldSpecification",
+                                "operation": "==",
+                                "field": "classification",
+                                "typeField": "string",
+                                "value": "SN IIn",
+                                "isActivated": true,
+                                "defaultState": false,
+                                "arrayIndex": null
+                              },
+                              "isActivated": true,
+                              "defaultState": false
+                            }
+                          ],
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.004",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": ">",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.0",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "AndSpecification",
+                      "specs": [
+                        {
+                          "type": "ContainsSpecification",
+                          "value": "SN IIb",
+                          "field": "classification",
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.00997",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": ">",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.0",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "AndSpecification",
+                      "specs": [
+                        {
+                          "type": "ContainsSpecification",
+                          "value": "SN IIn",
+                          "field": "classification",
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.01541",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": ">",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.0",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "AndSpecification",
+                      "specs": [
+                        {
+                          "type": "ContainsSpecification",
+                          "value": "SLSN",
+                          "field": "classification",
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.0663",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": ">",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.0",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "AndSpecification",
+                      "specs": [
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "classification",
+                          "typeField": "string",
+                          "value": "SN",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.013",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": ">",
+                          "field": "redshift",
+                          "typeField": "float",
+                          "value": "0.0",
+                          "isActivated": true,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    }
+                  ],
+                  "isActivated": true,
+                  "defaultState": false
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "<=",
+                  "field": "redshift",
+                  "typeField": "float",
+                  "value": "0.01",
+                  "isActivated": false,
+                  "defaultState": true,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "OrSpecification",
+                  "specs": [
+                    {
+                      "type": "AndSpecification",
+                      "specs": [
+                        {
+                          "type": "NotSpecification",
+                          "spec": {
+                            "type": "ContainsSpecification",
+                            "value": "SN Ia",
+                            "field": "classification",
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "NotSpecification",
+                          "spec": {
+                            "type": "ContainsSpecification",
+                            "value": "SN Ib",
+                            "field": "classification",
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "NotSpecification",
+                          "spec": {
+                            "type": "AndSpecification",
+                            "specs": [
+                              {
+                                "type": "ContainsSpecification",
+                                "value": "SN Ic",
+                                "field": "classification",
+                                "isActivated": true,
+                                "defaultState": false
+                              },
+                              {
+                                "type": "NotSpecification",
+                                "spec": {
+                                  "type": "FieldSpecification",
+                                  "operation": "==",
+                                  "field": "classification",
+                                  "typeField": "string",
+                                  "value": "SN Ic-BL",
+                                  "isActivated": true,
+                                  "defaultState": false,
+                                  "arrayIndex": null
+                                },
+                                "isActivated": true,
+                                "defaultState": false
+                              }
+                            ],
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "NotSpecification",
+                          "spec": {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "classification",
+                            "typeField": "string",
+                            "value": "SN Ic-BL",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "NotSpecification",
+                          "spec": {
+                            "type": "AndSpecification",
+                            "specs": [
+                              {
+                                "type": "ContainsSpecification",
+                                "value": "SN II",
+                                "field": "classification",
+                                "isActivated": true,
+                                "defaultState": false
+                              },
+                              {
+                                "type": "NotSpecification",
+                                "spec": {
+                                  "type": "FieldSpecification",
+                                  "operation": "==",
+                                  "field": "classification",
+                                  "typeField": "string",
+                                  "value": "SN IIb",
+                                  "isActivated": true,
+                                  "defaultState": false,
+                                  "arrayIndex": null
+                                },
+                                "isActivated": true,
+                                "defaultState": false
+                              },
+                              {
+                                "type": "NotSpecification",
+                                "spec": {
+                                  "type": "FieldSpecification",
+                                  "operation": "==",
+                                  "field": "classification",
+                                  "typeField": "string",
+                                  "value": "SN IIn",
+                                  "isActivated": true,
+                                  "defaultState": false,
+                                  "arrayIndex": null
+                                },
+                                "isActivated": true,
+                                "defaultState": false
+                              }
+                            ],
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "NotSpecification",
+                          "spec": {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "classification",
+                            "typeField": "string",
+                            "value": "SN IIb",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "NotSpecification",
+                          "spec": {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "classification",
+                            "typeField": "string",
+                            "value": "SN IIn",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "NotSpecification",
+                          "spec": {
+                            "type": "ContainsSpecification",
+                            "value": "SLSN",
+                            "field": "classification",
+                            "isActivated": true,
+                            "defaultState": false
+                          },
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "!=",
+                          "field": "classification",
+                          "typeField": "string",
+                          "value": "AC:EVERYTHINGELSESN_SUBFILTER",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "ContainsSpecification",
+                      "value": "SN Ia",
+                      "field": "classification",
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "ContainsSpecification",
+                      "value": "SN Ib",
+                      "field": "classification",
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "AndSpecification",
+                      "specs": [
+                        {
+                          "type": "ContainsSpecification",
+                          "value": "SN Ic",
+                          "field": "classification",
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "NotSpecification",
+                          "spec": {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "classification",
+                            "typeField": "string",
+                            "value": "SN Ic-BL",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          "isActivated": true,
+                          "defaultState": false
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "==",
+                      "field": "classification",
+                      "typeField": "string",
+                      "value": "SN Ic-BL",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "AndSpecification",
+                      "specs": [
+                        {
+                          "type": "ContainsSpecification",
+                          "value": "SN II",
+                          "field": "classification",
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "NotSpecification",
+                          "spec": {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "classification",
+                            "typeField": "string",
+                            "value": "SN IIb",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "NotSpecification",
+                          "spec": {
+                            "type": "FieldSpecification",
+                            "operation": "==",
+                            "field": "classification",
+                            "typeField": "string",
+                            "value": "SN IIn",
+                            "isActivated": true,
+                            "defaultState": false,
+                            "arrayIndex": null
+                          },
+                          "isActivated": true,
+                          "defaultState": false
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "==",
+                      "field": "classification",
+                      "typeField": "string",
+                      "value": "SN IIb",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "==",
+                      "field": "classification",
+                      "typeField": "string",
+                      "value": "SN IIn",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "ContainsSpecification",
+                      "value": "SLSN",
+                      "field": "classification",
+                      "isActivated": true,
+                      "defaultState": false
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "==",
+                      "field": "classification",
+                      "typeField": "string",
+                      "value": "custom",
+                      "isActivated": false,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    }
+                  ],
+                  "isActivated": true,
+                  "defaultState": false
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": ">=",
+                  "field": "{'times':['photometry.*.first.time', 'photometry.*.peak.time'], 'data':['photometry.*.first.mag', 'photometry.*.peak.mag']}",
+                  "typeField": "maps_fast_rising_transient",
+                  "value": "0.5",
+                  "isActivated": false,
+                  "defaultState": true,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "<=",
+                  "field": "{'photometry.*.first.time', 'photometry.*.peak.time'}",
+                  "typeField": "date_range_difference",
+                  "value": "7",
+                  "isActivated": false,
+                  "defaultState": true,
+                  "arrayIndex": null
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": ">=",
+                  "field": "{'times':['photometry.*.peak.time', 'photometry.*.last.time'], 'data':['photometry.*.peak.mag', 'photometry.*.last.mag']}",
+                  "typeField": "maps_fast_fading_transient",
+                  "value": "0.5",
+                  "isActivated": false,
+                  "defaultState": true,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "<=",
+                  "field": "{'photometry.*.peak.time', 'photometry.*.last.time'}",
+                  "typeField": "date_range_difference",
+                  "value": "7",
+                  "isActivated": false,
+                  "defaultState": true,
+                  "arrayIndex": null
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "<=",
+                  "field": "photometry.*.last.time",
+                  "typeField": "maps_days_since_latest_date",
+                  "value": "7",
+                  "isActivated": false,
+                  "defaultState": true,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "AndSpecification",
+                  "specs": [
+                    {
+                      "type": "OrSpecification",
+                      "specs": [
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.ztf_g.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.ztf_r.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.atlas_o.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.atlas_c.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.asas-sn_g.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.asas-sn_V.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    }
+                  ],
+                  "isActivated": true,
+                  "defaultState": false
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "<=",
+              "field": "photometry.*.peak.time",
+              "typeField": "maps_days_since_peak_date",
+              "value": "7",
+              "isActivated": false,
+              "defaultState": true,
+              "arrayIndex": null
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "AndSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "star",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "<=",
+              "field": "transient_flux",
+              "typeField": "float",
+              "value": "18.0",
+              "isActivated": true,
+              "defaultState": true,
+              "arrayIndex": null
+            },
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "<=",
+                  "field": "photometry.*.last.time",
+                  "typeField": "maps_days_since_latest_date",
+                  "value": "7",
+                  "isActivated": false,
+                  "defaultState": true,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "AndSpecification",
+                  "specs": [
+                    {
+                      "type": "OrSpecification",
+                      "specs": [
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.ztf_g.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.ztf_r.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.atlas_o.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.atlas_c.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.asas-sn_g.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.asas-sn_V.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "<=",
+                          "field": "photometry.last_clear.last.mag",
+                          "typeField": "maps_float",
+                          "value": "18.0",
+                          "isActivated": false,
+                          "defaultState": true,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    }
+                  ],
+                  "isActivated": true,
+                  "defaultState": false
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "AndSpecification",
+          "specs": [
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "OrSpecification",
+                  "specs": [
+                    {
+                      "type": "FieldSpecification",
+                      "operation": ">",
+                      "field": "redshift",
+                      "typeField": "float",
+                      "value": "0",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "<=",
+                      "field": "redshift",
+                      "typeField": "float",
+                      "value": "0",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    }
+                  ],
+                  "isActivated": true,
+                  "defaultState": false
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": ">=",
+                  "field": "redshift",
+                  "typeField": "float",
+                  "value": "-1",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "OrSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "type",
+                  "typeField": "string",
+                  "value": "tilepy",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "AndSpecification",
+                  "specs": [
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "==",
+                      "field": "type",
+                      "typeField": "string",
+                      "value": "grb",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "<=",
+                      "field": "error",
+                      "typeField": "float",
+                      "value": "0.167",
+                      "isActivated": false,
+                      "defaultState": true,
+                      "arrayIndex": null
+                    }
+                  ],
+                  "isActivated": true,
+                  "defaultState": false
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "AndSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "burst",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "OrSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "tilepy",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "type",
+                  "typeField": "string",
+                  "value": "neutrino",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "AndSpecification",
+                  "specs": [
+                    {
+                      "type": "FieldSpecification",
+                      "operation": ">=",
+                      "field": "signalness",
+                      "typeField": "float",
+                      "value": "0.0",
+                      "isActivated": false,
+                      "defaultState": true,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "OrSpecification",
+                      "specs": [
+                        {
+                          "type": "AndSpecification",
+                          "specs": [
+                            {
+                              "type": "NotSpecification",
+                              "spec": {
+                                "type": "OrSpecification",
+                                "specs": [
+                                  {
+                                    "type": "FieldSpecification",
+                                    "operation": "==",
+                                    "field": "alert_type",
+                                    "typeField": "string",
+                                    "value": "Bronze",
+                                    "isActivated": true,
+                                    "defaultState": false,
+                                    "arrayIndex": null
+                                  },
+                                  {
+                                    "type": "FieldSpecification",
+                                    "operation": "==",
+                                    "field": "alert_type",
+                                    "typeField": "string",
+                                    "value": "Gold",
+                                    "isActivated": true,
+                                    "defaultState": false,
+                                    "arrayIndex": null
+                                  },
+                                  {
+                                    "type": "FieldSpecification",
+                                    "operation": "==",
+                                    "field": "alert_type",
+                                    "typeField": "string",
+                                    "value": "Cascade",
+                                    "isActivated": true,
+                                    "defaultState": false,
+                                    "arrayIndex": null
+                                  },
+                                  {
+                                    "type": "AndSpecification",
+                                    "specs": [
+                                      {
+                                        "type": "FieldSpecification",
+                                        "operation": "==",
+                                        "field": "alert_type",
+                                        "typeField": "string",
+                                        "value": "LVK_NuTrackSearch",
+                                        "isActivated": true,
+                                        "defaultState": false,
+                                        "arrayIndex": null
+                                      },
+                                      {
+                                        "type": "FieldSpecification",
+                                        "operation": ">",
+                                        "field": "significance",
+                                        "typeField": "float",
+                                        "value": "0.5",
+                                        "isActivated": true,
+                                        "defaultState": false,
+                                        "arrayIndex": null
+                                      }
+                                    ],
+                                    "isActivated": true,
+                                    "defaultState": false
+                                  },
+                                  {
+                                    "type": "AndSpecification",
+                                    "specs": [
+                                      {
+                                        "type": "FieldSpecification",
+                                        "operation": "==",
+                                        "field": "alert_type",
+                                        "typeField": "string",
+                                        "value": "LVK_NuTrackSearch",
+                                        "isActivated": true,
+                                        "defaultState": false,
+                                        "arrayIndex": null
+                                      },
+                                      {
+                                        "type": "FieldSpecification",
+                                        "operation": "<",
+                                        "field": "significance",
+                                        "typeField": "float",
+                                        "value": "0.5",
+                                        "isActivated": true,
+                                        "defaultState": false,
+                                        "arrayIndex": null
+                                      }
+                                    ],
+                                    "isActivated": true,
+                                    "defaultState": false
+                                  },
+                                  {
+                                    "type": "FieldSpecification",
+                                    "operation": "==",
+                                    "field": "alert_type",
+                                    "typeField": "string",
+                                    "value": "Supernova",
+                                    "isActivated": true,
+                                    "defaultState": false,
+                                    "arrayIndex": null
+                                  }
+                                ],
+                                "isActivated": true,
+                                "defaultState": false
+                              },
+                              "isActivated": true,
+                              "defaultState": false
+                            },
+                            {
+                              "type": "FieldSpecification",
+                              "operation": "!=",
+                              "field": "alert_type",
+                              "typeField": "string",
+                              "value": "AC:EVERYTHING_ELSE_SUBFILTER",
+                              "isActivated": true,
+                              "defaultState": false,
+                              "arrayIndex": null
+                            }
+                          ],
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "alert_type",
+                          "typeField": "string",
+                          "value": "Bronze",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "alert_type",
+                          "typeField": "string",
+                          "value": "Gold",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "alert_type",
+                          "typeField": "string",
+                          "value": "Cascade",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        },
+                        {
+                          "type": "AndSpecification",
+                          "specs": [
+                            {
+                              "type": "FieldSpecification",
+                              "operation": "==",
+                              "field": "alert_type",
+                              "typeField": "string",
+                              "value": "LVK_NuTrackSearch",
+                              "isActivated": true,
+                              "defaultState": false,
+                              "arrayIndex": null
+                            },
+                            {
+                              "type": "FieldSpecification",
+                              "operation": ">",
+                              "field": "significance",
+                              "typeField": "float",
+                              "value": "0.5",
+                              "isActivated": true,
+                              "defaultState": false,
+                              "arrayIndex": null
+                            }
+                          ],
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "AndSpecification",
+                          "specs": [
+                            {
+                              "type": "FieldSpecification",
+                              "operation": "==",
+                              "field": "alert_type",
+                              "typeField": "string",
+                              "value": "LVK_NuTrackSearch",
+                              "isActivated": true,
+                              "defaultState": false,
+                              "arrayIndex": null
+                            },
+                            {
+                              "type": "FieldSpecification",
+                              "operation": "<",
+                              "field": "significance",
+                              "typeField": "float",
+                              "value": "0.5",
+                              "isActivated": false,
+                              "defaultState": false,
+                              "arrayIndex": null
+                            }
+                          ],
+                          "isActivated": true,
+                          "defaultState": false
+                        },
+                        {
+                          "type": "FieldSpecification",
+                          "operation": "==",
+                          "field": "alert_type",
+                          "typeField": "string",
+                          "value": "Supernova",
+                          "isActivated": true,
+                          "defaultState": false,
+                          "arrayIndex": null
+                        }
+                      ],
+                      "isActivated": true,
+                      "defaultState": false
+                    }
+                  ],
+                  "isActivated": true,
+                  "defaultState": false
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "OrSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "nuem",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "grb_optical",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "gw_optical",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "OrSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "tilepy",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "type",
+                  "typeField": "string",
+                  "value": "gw",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "OrSpecification",
+                  "specs": [
+                    {
+                      "type": "FieldSpecification",
+                      "operation": ">",
+                      "field": "significance",
+                      "typeField": "float",
+                      "value": "0.5",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "<",
+                      "field": "significance",
+                      "typeField": "float",
+                      "value": "0.5",
+                      "isActivated": false,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    }
+                  ],
+                  "isActivated": true,
+                  "defaultState": false
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": ">",
+                  "field": "map_areas",
+                  "typeField": "array_float",
+                  "value": "0.0",
+                  "isActivated": true,
+                  "defaultState": true,
+                  "arrayIndex": "90"
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": ">=",
+                  "field": "distance",
+                  "typeField": "float",
+                  "value": "-1.0",
+                  "isActivated": true,
+                  "defaultState": true,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "OrSpecification",
+                  "specs": [
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "<=",
+                      "field": "gw_Noise",
+                      "typeField": "float",
+                      "value": "1.0",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": ">",
+                      "field": "gw_BBH",
+                      "typeField": "float",
+                      "value": "0.0",
+                      "isActivated": false,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": ">",
+                      "field": "gw_BNS",
+                      "typeField": "float",
+                      "value": "0.0",
+                      "isActivated": false,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": ">",
+                      "field": "gw_NSBH",
+                      "typeField": "float",
+                      "value": "0.0",
+                      "isActivated": false,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": ">",
+                      "field": "gw_HasNS",
+                      "typeField": "float",
+                      "value": "0.0",
+                      "isActivated": false,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": ">",
+                      "field": "gw_MassGap",
+                      "typeField": "float",
+                      "value": "0.0",
+                      "isActivated": false,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": ">",
+                      "field": "gw_HasSSM",
+                      "typeField": "float",
+                      "value": "0.0",
+                      "isActivated": false,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    }
+                  ],
+                  "isActivated": true,
+                  "defaultState": false
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "AndSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "4FGL",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": ">=",
+              "field": "significance",
+              "typeField": "float",
+              "value": "0.0",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": ">=",
+              "field": "variability_index",
+              "typeField": "float",
+              "value": "0.0",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "OrSpecification",
+                  "specs": [
+                    {
+                      "type": "FieldSpecification",
+                      "operation": ">=",
+                      "field": "frac_variability",
+                      "typeField": "float",
+                      "value": "0.0",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "==",
+                      "field": "frac_variability",
+                      "typeField": "float",
+                      "value": "0.0",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    }
+                  ],
+                  "isActivated": true,
+                  "defaultState": false
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": ">=",
+                  "field": "frac_variability",
+                  "typeField": "float",
+                  "value": "0.0",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "OrSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "AGN",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "Binary",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "SNR",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "Starburst",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "Pulsar",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "Uncertain AG",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "Globular Cluster",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "PWN",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "Other",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "Unknown",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "AndSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "observatory",
+              "typeField": "string",
+              "value": "TeVCat",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "OrSpecification",
+                  "specs": [
+                    {
+                      "type": "FieldSpecification",
+                      "operation": ">",
+                      "field": "redshift",
+                      "typeField": "float",
+                      "value": "0",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "<=",
+                      "field": "redshift",
+                      "typeField": "float",
+                      "value": "0",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    }
+                  ],
+                  "isActivated": true,
+                  "defaultState": false
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": ">=",
+                  "field": "redshift",
+                  "typeField": "float",
+                  "value": "-1",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "AndSpecification",
+              "specs": [
+                {
+                  "type": "OrSpecification",
+                  "specs": [
+                    {
+                      "type": "FieldSpecification",
+                      "operation": ">",
+                      "field": "flux",
+                      "typeField": "float",
+                      "value": "0",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    },
+                    {
+                      "type": "FieldSpecification",
+                      "operation": "==",
+                      "field": "flux",
+                      "typeField": "float",
+                      "value": "0.0",
+                      "isActivated": true,
+                      "defaultState": false,
+                      "arrayIndex": null
+                    }
+                  ],
+                  "isActivated": true,
+                  "defaultState": false
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "<=",
+                  "field": "flux",
+                  "typeField": "float",
+                  "value": "4.0",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            },
+            {
+              "type": "OrSpecification",
+              "specs": [
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "AGN",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "PWN",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "Shell",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "SNR",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "Binary",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "TeV Halo",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "GRB",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "Starburst",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "Other",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                },
+                {
+                  "type": "FieldSpecification",
+                  "operation": "==",
+                  "field": "source_type",
+                  "typeField": "string",
+                  "value": "Unknown",
+                  "isActivated": true,
+                  "defaultState": false,
+                  "arrayIndex": null
+                }
+              ],
+              "isActivated": true,
+              "defaultState": false
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "OrSpecification",
+          "specs": [
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "SGR",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "AXP",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "HMXB",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            },
+            {
+              "type": "FieldSpecification",
+              "operation": "==",
+              "field": "type",
+              "typeField": "string",
+              "value": "LMXB",
+              "isActivated": true,
+              "defaultState": false,
+              "arrayIndex": null
+            }
+          ],
+          "isActivated": true,
+          "defaultState": false
+        },
+        {
+          "type": "FieldSpecification",
+          "operation": "==",
+          "field": "type",
+          "typeField": "string",
+          "value": "IceCat",
+          "isActivated": true,
+          "defaultState": false,
+          "arrayIndex": null
+        }
+      ],
+      "isActivated": true,
+      "defaultState": false
+    },
+    {
+      "type": "AndSpecification",
+      "specs": [
+        {
+          "type": "TrueSpecification",
+          "isActivated": true,
+          "defaultState": false
+        }
+      ],
+      "isActivated": true,
+      "defaultState": false
+    }
+  ],
+  "isActivated": true,
+  "defaultState": false
+}
