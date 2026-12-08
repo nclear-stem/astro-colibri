@@ -61,8 +61,8 @@ COMMANDS = [
     },
     {
         "name": "tui",
-        "usage": "tui schema | tui stats | tui list",
-        "description": "Launch the experimental Textual TUI for schema, stats, or event browsing in a subprocess.",
+        "usage": "tui [dashboard|explorer|search|taxonomy|analytics|data|observer|tasks|filters|history|schema|stats|list]",
+        "description": "Launch the full interactive Textual TUI workspace (also available via `acolibri tui` or `acolibri --mode tui`).",
     },
     {
         "name": "export",

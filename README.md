@@ -1,28 +1,48 @@
-# Astro-Colibri Astronomical REPL Framework
+# Astro-Colibri Astronomical Transient Research Workbench
 
-<!--Screenshot -->
+<!-- Screenshots -->
 
 <div align="center">
 
 # Astro-Colibri
 
-An interactive astronomical REPL system
+**Unified Astronomical Transient Research Workbench — Full-Screen Startup Wizard, Interactive CLI REPL & Full Textual TUI**
 
-<img src="./docs/screenshots/repl.png" width="800">
+<table>
+  <tr>
+    <td align="center">
+      <img src="./docs/screenshots/welcome.png" width="400" alt="Welcome — Constellation Lettering"><br>
+      <sub><b>Full-Screen Welcome</b> · Constellation Lettering</sub>
+    </td>
+    <td align="center">
+      <img src="./docs/screenshots/welcome_rain.png" width="400" alt="Welcome — Particle Rain Lettering"><br>
+      <sub><b>Full-Screen Welcome</b> · Particle Rain Lettering (random on launch / press <code>T</code>)</sub>
+    </td>
+  </tr>
+</table>
 
-<img src="./docs/screenshots/tui.png" width="800">
+<p>
+  <img src="./docs/screenshots/tui.png" width="820" alt="Astro-Colibri Full Textual TUI Workbench"><br>
+  <sub><b>Textual TUI Workbench</b> · 10 Workspace Sections, Paginated Event Explorer &amp; Live Event Inspector</sub>
+</p>
+
+<p>
+  <img src="./docs/screenshots/repl.png" width="820" alt="Astro-Colibri Interactive CLI REPL"><br>
+  <sub><b>Interactive CLI REPL</b> · Contextual Prompt, Autocomplete, Rich Tables &amp; Pipeline Commands</sub>
+</p>
 
 </div>
 
-An interactive scientific shell environment for querying, browsing, analyzing,
-and exporting astronomical transient event data through a hybrid REPL/TUI interface.
+An interactive scientific workbench for querying, browsing, analyzing,
+and exporting Astro-COLIBRI astronomical transient event data through a unified
+full-screen startup flow and equal CLI REPL / full-featured Textual TUI interfaces.
 
-<!--Badges -->
+<!-- Badges -->
 ![Python](https://img.shields.io/badge/python-3.12+-blue)
-![Tests](https://img.shields.io/badge/tests-31%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-57%20passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**Version:** 0.3.0 | **Python:** 3.12+ | **Tests:** 31/31 passing
+**Version:** 0.3.0 (UI Redesign) | **Python:** 3.12+ | **Tests:** 57/57 passing
 
 ---
 
@@ -33,16 +53,27 @@ and exporting astronomical transient event data through a hybrid REPL/TUI interf
 conda create -n acolibri python=3.12 -y
 conda activate acolibri
 
-# 2. Install
-pip install /path/to/astro_Colibri
+# 2. Clone & install
+git clone https://github.com/nclear-stem/astro-colibri.git
+cd astro-colibri
+pip install -e .
 
-# 3. Run REPL
+# 3. Launch unified full-screen startup wizard (Welcome -> UID -> Init -> Mode Selection)
 acolibri
 
-# or one-shot commands
+# Pre-fill UID or jump directly into CLI REPL / full TUI workbench
+acolibri --uid "YOUR_UID"
+acolibri --mode tui
+acolibri --mode cli
+acolibri tui
+acolibri repl
+
+# or one-shot commands (non-interactive safe)
 acolibri update --days 30
 acolibri stats
 acolibri tree
+acolibri list grb
+acolibri show "<event-name>"
 ```
 
 > See [docs/SETUP_en.md](docs/SETUP_en.md) or [docs/SETUP_zh.md](docs/SETUP_zh.md) for detailed setup instructions.
@@ -66,7 +97,7 @@ acolibri tree
 | `observer` | Manage observer location settings |
 | `query` | Scientific workflow: filter + export pipeline |
 | `bg` | Background async update tasks |
-| `tui` | Launch Textual TUI (schema / stats / list) |
+| `tui` | Launch full Textual TUI workspace (`dashboard` / `explorer` / `search` / `taxonomy` / `analytics` / `data` / `observer` / `tasks` / `filters` / `history` / `schema` / `stats` / `list`) |
 | `log` / `history` | View session log or browse saved logs |
 | `help` / `?` | List all commands with descriptions |
 | `quit` | Exit the REPL |
@@ -84,7 +115,8 @@ acolibri tree
 | **Filtering** | `AND`/`OR`/`NOT` operators, filter pipelines (save/load/list), 6 filter functions |
 | **Rendering** | Rich tables, panels, statistics (monthly bars, percentages, sky coverage), ASCII banner |
 | **Export** | XML (`ElementTree` + prettified), JSON, filtered export, batch save |
-| **TUI** | Textual 8.x: 5 screens, DataTable with zebra stripes, clipboard copy (row/all) |
+| **Startup** | Full-screen 4-step wizard with randomly selected multi-theme animated ASCII banners (`Constellation Lettering` & `Particle Rain Lettering`, toggleable via `T`), masked UID credentials, 6-step real initialization, CLI/TUI mode selection, 4-state online/offline semantics, non-TTY safe |
+| **TUI** | Full Textual 8.x workbench: 10 workspace sections + Settings/Help, 3-panel paginated Event Explorer (no 50/200 cap) + live Event Inspector, 100%-fidelity `Event.display_fields()` Event Detail, Command Palette (`Ctrl+P`), responsive 3-tier layout |
 | **API** | Sync + async HTTP, cone search, UID validation, background tasks |
 | **Persistence** | Cache JSON, session logs (`.json` + `.log`), saved filters, observer location |
 | **Extensibility** | Plugin system with auto-discovery, 3 extension hooks (`on_startup`, `before_command`, `after_command`) |
@@ -94,29 +126,32 @@ acolibri tree
 ## Project Structure
 
 ```
-astro_Colibri/
-├── src/acolibri/         # Package source (19 modules, 266/266 documented)
-│   ├── cli.py            # Typer CLI entry point
+astro-colibri/
+├── src/acolibri/         # Package source
+│   ├── cli.py            # Typer CLI entry point & composition root
+│   ├── startup.py        # Startup state machine, launch routing & 6-step init
+│   ├── workspace.py      # Shared deep Workspace module (CLI / REPL / TUI)
+│   ├── ports.py          # Category-4 external ports & production adapters
 │   ├── shell.py          # REPL kernel (AstroShell)
-│   ├── models.py         # Event data model (Event dataclass)
+│   ├── models.py         # Event data model (Event dataclass & display_fields)
 │   ├── filters.py        # Filter system (EventFilter + factories)
 │   ├── client.py         # API client (sync + async, cone search)
-│   ├── renderers.py      # Rich terminal rendering (15 functions)
+│   ├── renderers.py      # Rich terminal rendering (shares analytics/detail math)
 │   ├── export.py         # XML/JSON export
 │   ├── storage.py        # Cache, session logs, saved filters
 │   ├── observer.py       # Observer location management
 │   ├── taxonomy.py       # Schema taxonomy builder
 │   ├── plugin.py         # Plugin architecture (Plugin + PluginManager)
 │   ├── util.py           # Shared utilities
-│   ├── tui.py            # Textual TUI (5 screens, 40 docstrings)
-│   ├── tui_runner.py     # TUI subprocess launcher
+│   ├── tui/              # Full Textual TUI package (wizard, app, navigation, multi-theme animated_banner, 12 screens)
+│   ├── tui_runner.py     # TUI subprocess launcher (REPL PTY isolation)
 │   ├── commands.py       # Command registry
 │   ├── classifier.py     # Event classification
 │   ├── _paths.py         # Path resolution (DATA_DIR, PROJECT_ROOT)
 │   ├── __init__.py       # Package init (__version__)
 │   └── __main__.py       # python -m entry point
-├── tests/                # 31 unit tests (all passing)
-├── docs/                 # Bilingual documentation (14 files)
+├── tests/                # 57 unit & Textual Pilot tests (all passing)
+├── docs/                 # Bilingual documentation & screenshots (welcome, welcome_rain, tui, repl)
 ├── data/                 # Runtime data (cache, logs, filters)
 ├── Makefile              # install / test / lint / typecheck / clean
 ├── pyproject.toml        # Build config, dependencies, metadata
@@ -143,7 +178,7 @@ astro_Colibri/
 
 ```bash
 make install-dev     # Install with dev dependencies (pytest, ruff)
-make test            # Run 31 unit tests
+make test            # Run all 57 unit & TUI Pilot tests
 make lint            # Code style check (ruff)
 make typecheck       # Type annotation check (mypy)
 make clean           # Remove build artifacts
@@ -167,7 +202,7 @@ make clean           # Remove build artifacts
 ## Architecture Highlights
 
 - **`src/` layout** (PEP 517/518) — standard modern Python packaging
-- **Synchronous REPL** — async used only for network/background operations
-- **TUI subprocess** — isolated via `os.forkpty()` with SIGWINCH forwarding to avoid terminal hangs
-- **Separation of concerns** — `renderers.py` (display) / `shell.py` (routing) / `models.py` (data)
-- **100% docstring coverage** — 266/266 functions, classes, and modules documented
+- **Shared deep core** — `StartupSession` and `Workspace` power CLI, REPL, and TUI equally with a single source of truth for analytics, filters, pagination, and `Event.display_fields()` detail rendering
+- **Isolated external boundaries** — HTTP, clipboard, and process-mode launch ports defined in `ports.py`, tested end-to-end across 57 unit & Textual Pilot tests
+- **TUI subprocess isolation** — launched from REPL via `os.forkpty()` with SIGWINCH forwarding to prevent terminal hangs
+- **Zero-disruption persistence** — keeps existing JSON cache, session logs, saved filters, and HTTP client fully compatible

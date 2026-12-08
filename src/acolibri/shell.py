@@ -49,7 +49,9 @@ from .storage import (
 )
 from .taxonomy import taxonomy
 from ._paths import DATA_DIR
+from .ports import ConnectionStatus, SessionHandoff, UidSource
 from .util import cached_events, find_event
+from .workspace import Workspace
 
 
 class AstroShell:
@@ -58,16 +60,28 @@ class AstroShell:
     Manages mode switching, command routing, session logging, background tasks,
     plugin hooks, and TUI subprocess launching.
     """
-    def __init__(self, console: Console, uid: str | None = None):
-        """Initialize the shell with console, UID, prompt session, completers, and hook system."""
+    def __init__(
+        self,
+        console: Console,
+        uid: str | None = None,
+        workspace: Workspace | None = None,
+    ):
+        """Initialize the shell with console, UID, optional workspace, completers, and hook system."""
         self.console = console
-        self.uid = uid
+        self.workspace = workspace
+        self._data_dir = workspace.handoff().data_dir if workspace is not None else DATA_DIR
+        self.uid = uid or (workspace.handoff().uid if workspace is not None else None)
+        self._preauthenticated = (
+            workspace is not None
+            and workspace.handoff().connection_status
+            in (ConnectionStatus.CONNECTED, ConnectionStatus.OFFLINE_CACHED)
+        )
         self.mode = "acolibri"
         self.running = True
         self.session_log = []
         self.list_cursor = 0
         self.last_list_events: list[Event] = []
-        self._history_file = DATA_DIR / ".repl_history"
+        self._history_file = self._data_dir / ".repl_history"
         self._history_file.parent.mkdir(parents=True, exist_ok=True)
         self._session = PromptSession(
             history=FileHistory(str(self._history_file)),
@@ -75,7 +89,7 @@ class AstroShell:
         )
         self._completers = self._build_completers()
         self._background_task: dict | None = None
-        self._plugin_manager = None
+        self._plugin_manager = workspace.plugins if workspace is not None else None
         self._hooks: dict[str, list] = {"before_command": [], "after_command": [], "on_startup": []}
 
     def _build_completers(self) -> dict[str, WordCompleter]:
@@ -144,6 +158,21 @@ class AstroShell:
 
     def authenticate(self) -> bool:
         """Prompt for and validate the Astro-Colibri UID, or return False to quit."""
+        if self._preauthenticated and self.workspace is not None:
+            handoff = self.workspace.handoff()
+            if handoff.uid:
+                self.uid = handoff.uid
+                os.environ["COLIBRI_UID"] = handoff.uid
+            if handoff.connection_status is ConnectionStatus.OFFLINE_CACHED:
+                render_status(
+                    self.console,
+                    handoff.connection_message or "Offline mode: continuing with local cache.",
+                    "yellow",
+                )
+            else:
+                render_status(self.console, "UID validated successfully")
+            return True
+
         uid = self.uid or os.getenv("COLIBRI_UID")
 
         while not uid:
@@ -325,46 +354,87 @@ class AstroShell:
         self.handle_acolibri(command, args)
 
     def handle_tui(self, args: list[str]) -> None:
-        """Launch the Textual TUI in schema, stats, or list mode."""
-        subcommand = args[0] if args else "schema"
-        if subcommand not in ("schema", "stats", "list"):
-            render_error(self.console, "Usage: tui schema | tui stats | tui list")
+        """Launch the Textual TUI workspace in an isolated subprocess."""
+        valid_views = (
+            "dashboard",
+            "explorer",
+            "search",
+            "taxonomy",
+            "analytics",
+            "data",
+            "observer",
+            "tasks",
+            "filters",
+            "history",
+            "settings",
+            "help",
+            "schema",
+            "stats",
+            "list",
+        )
+        subcommand = args[0].lower() if args else "dashboard"
+        if subcommand not in valid_views:
+            render_error(
+                self.console,
+                "Usage: tui [dashboard|explorer|search|taxonomy|analytics|data|observer|tasks|filters|history|schema|stats|list]",
+            )
             return
         render_status(self.console, f"Launching Textual TUI ({subcommand})...", "cyan")
         self._run_tui_app(subcommand)
 
-    def _run_tui_app(self, mode: str) -> None:
-        """Export cached events to a temp file and spawn the external TUI process."""
-        import json
-        import tempfile
-
-        events = self.load_events()
-        raw = [e.raw for e in events]
-
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".json", prefix="acolibri_tui_", delete=False
-        ) as f:
-            json.dump(raw, f, default=str)
-            events_path = f.name
-
+    @classmethod
+    def spawn_tui_subprocess(cls, handoff: SessionHandoff, initial_section: str = "dashboard") -> None:
+        """Spawn ``tui_runner.py`` in a PTY-isolated subprocess without leaking UID in argv."""
         runner = Path(__file__).resolve().parent / "tui_runner.py"
         src_path = str(Path(__file__).resolve().parent.parent)
-        cmd = [sys.executable, str(runner), "--mode", mode, "--events", events_path]
+        cmd = [
+            sys.executable,
+            str(runner),
+            "--mode",
+            initial_section,
+            "--data-dir",
+            str(handoff.data_dir),
+            "--connection-status",
+            handoff.connection_status.value,
+            "--uid-source",
+            handoff.uid_source.value,
+        ]
 
         old_pp = os.environ.get("PYTHONPATH")
+        old_uid = os.environ.get("COLIBRI_UID")
         os.environ["PYTHONPATH"] = src_path
+        if handoff.uid:
+            os.environ["COLIBRI_UID"] = handoff.uid
         try:
-            self._spawn_with_resize(cmd)
-        except FileNotFoundError:
-            render_error(self.console, "Could not find tui_runner.py")
-        except Exception as exc:
-            render_error(self.console, f"TUI launch failed: {exc}")
+            cls._spawn_with_resize(cmd)
         finally:
             if old_pp is None:
                 os.environ.pop("PYTHONPATH", None)
             else:
                 os.environ["PYTHONPATH"] = old_pp
-            Path(events_path).unlink(missing_ok=True)
+            if old_uid is None:
+                os.environ.pop("COLIBRI_UID", None)
+            else:
+                os.environ["COLIBRI_UID"] = old_uid
+
+    def _run_tui_app(self, mode: str) -> None:
+        """Spawn the external TUI process with current connection state and cache directory."""
+        if self.workspace is not None:
+            handoff = self.workspace.handoff()
+        else:
+            handoff = SessionHandoff(
+                uid=self.uid,
+                uid_source=UidSource.ENV if self.uid else UidSource.NONE,
+                connection_status=ConnectionStatus.CONNECTED if self.uid else ConnectionStatus.UNCHECKED,
+                data_dir=self._data_dir,
+            )
+
+        try:
+            self.spawn_tui_subprocess(handoff, initial_section=mode)
+        except FileNotFoundError:
+            render_error(self.console, "Could not find tui_runner.py")
+        except Exception as exc:
+            render_error(self.console, f"TUI launch failed: {exc}")
 
     @staticmethod
     def _spawn_with_resize(cmd: list[str]) -> None:
@@ -770,15 +840,12 @@ class AstroShell:
             if load_as not in saved:
                 render_error(self.console, f"Filter pipeline '{load_as}' not found.")
                 return
+            from ._filter_codec import compile_filter_spec, decode_filter_spec
+
             spec = saved[load_as]
             events = self.load_events()
-            flist: list[EventFilter] = []
-            for field, value in spec.items():
-                if field == "type":
-                    flist.append(by_type(value))
-                else:
-                    flist.append(by_field(field, value))
-            result = filter_events(events, *flist)
+            compiled = compile_filter_spec(decode_filter_spec(spec))
+            result = filter_events(events, compiled) if compiled is not None else events
             if result:
                 render_event_table(self.console, result, f"Pipeline '{load_as}' ({len(result)})")
             else:
@@ -1122,6 +1189,8 @@ class AstroShell:
 
     def init_plugin_manager(self) -> None:
         """Initialise the plugin manager for loading external plugins."""
+        if self._plugin_manager is not None:
+            return
         from .plugin import PluginManager
         self._plugin_manager = PluginManager()
 

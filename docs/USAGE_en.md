@@ -3,15 +3,22 @@
 ## Quick Start
 
 ```bash
-# Enter REPL interactive environment
+# Unified interactive startup wizard (Welcome -> UID -> Init -> Mode Selection)
 acolibri
 
-# Or specify a UID
+# Pre-fill UID (precedence: --uid > COLIBRI_UID env > interactive prompt)
 acolibri --uid "YOUR_UID"
 
-# One-shot commands (without entering REPL)
+# Skip mode selection and enter CLI REPL or full Textual TUI directly
+acolibri --mode tui
+acolibri --mode cli
+acolibri tui
+acolibri repl
+
+# One-shot commands (work in both TTY and non-interactive environments)
 acolibri update --days 30
 acolibri stats
+acolibri tree
 acolibri list grb
 acolibri show "AC 2026pmm"
 ```
@@ -306,27 +313,46 @@ bg cancel
 
 ---
 
-## tui — Textual TUI (Experimental)
+## tui — Full Interactive Textual TUI Workbench
 
-Launch an interactive terminal GUI (runs in a subprocess).
+Launch the full-featured Textual TUI directly via `acolibri` (Mode Selection), `acolibri tui`, `acolibri --mode tui`, or from inside the REPL (isolated subprocess):
 
 ```bash
-# Category browsing interface
-tui schema
+# Direct full workbench (Dashboard)
+acolibri tui
+acolibri --mode tui
 
-# Statistics browsing interface
-tui stats
-
-# Event browsing interface
+# From inside REPL (supports full workspace & legacy view aliases)
+tui
+tui dashboard
+tui explorer
+tui search
+tui taxonomy     # or: tui schema
+tui analytics    # or: tui stats
+tui data
+tui observer
+tui tasks
+tui filters
+tui history
 tui list
 ```
 
+TUI sections: Dashboard, Event Explorer (full pagination, multi-select save/export), full-fidelity Event Detail (all `Event.display_fields()` rows preserved), Scientific Search (Cone Search + AND/OR/NOT Query Workflow), Taxonomy & Catalog, Analytics, Data Management, Observer, Task Manager, Saved Filters, Session & History, Settings, and Help & About.
+
 TUI keyboard shortcuts:
-- `Tab` / `Arrow keys` — Navigate between/within panels
-- `Enter` — Select/expand
-- `c` / `y` — Copy current line
-- `a` — Copy all (detail page)
-- `q` / `escape` — Return / exit
+- `F1` — Open Help & Keyboard Shortcuts
+- `Ctrl+P` — Open Command Palette (fuzzy search actions)
+- `Ctrl+K` — Focus Event Explorer search bar
+- `Tab` / `Shift+Tab` / `Arrow keys` — Navigate controls and rows
+- `Enter` — Open Event Detail / confirm selection
+- `Space` — Toggle multi-selection in Event Explorer
+- `[` / `]` — Previous / next page in Event Explorer
+- `b` / `i` — Toggle left navigation sidebar / right Event Inspector (ignored in text inputs)
+- `c` / `y` — Copy highlighted row
+- `a` — Copy all fields in Event Detail
+- `v` — Expand long/multi-line value in Event Detail
+- `g` — Toggle Ordered vs Grouped view in Event Detail
+- `q` / `Esc` — Return / exit (ignored while typing in text inputs)
 
 ---
 

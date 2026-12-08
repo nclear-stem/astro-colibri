@@ -11,8 +11,8 @@ from textual.containers import Horizontal, Vertical, VerticalScroll
 from textual.screen import Screen
 from textual.widgets import DataTable, Footer, Header, Label, ListItem, ListView, Static
 
-from .models import Event
-from .taxonomy import taxonomy
+from ..models import Event
+from ..taxonomy import taxonomy
 
 
 def _copy(text: str) -> None:
@@ -111,11 +111,14 @@ class AstroTUIApp(App):
     }
     """
 
-    def __init__(self, events: list[Event], mode: str = "schema"):
-        """Initialize the app with events and display mode."""
+    def __init__(self, events: list[Event] | None = None, mode: str = "schema", workspace=None):
+        """Initialize the app with events (or workspace) and display mode."""
         super().__init__()
-        self._events = events
+        if events is None and workspace is not None:
+            events = list(workspace.query_events(page_size=None).items)
+        self._events = events or []
         self._mode = mode
+        self._workspace = workspace
 
     def on_mount(self) -> None:
         """Push the initial screen matching the configured mode."""

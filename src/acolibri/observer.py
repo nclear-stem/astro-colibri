@@ -19,19 +19,26 @@ class ObserverLocation:
     name: str = ""
 
 
-def load_observer() -> ObserverLocation | None:
+def observer_file(data_dir: Path | None = None) -> Path:
+    """Return the path to the observer configuration JSON file."""
+    return (data_dir / "observer.json") if data_dir is not None else OBSERVER_FILE
+
+
+def load_observer(path: Path | None = None) -> ObserverLocation | None:
     """Load the saved observer location from disk, or return None."""
-    if not OBSERVER_FILE.exists():
+    target = path if path is not None else OBSERVER_FILE
+    if not target.exists():
         return None
-    with OBSERVER_FILE.open() as f:
+    with target.open(encoding="utf-8") as f:
         data = json.load(f)
     return ObserverLocation(**data)
 
 
-def save_observer(location: ObserverLocation) -> None:
+def save_observer(location: ObserverLocation, path: Path | None = None) -> None:
     """Persist *location* to ``observer.json`` under the data directory."""
-    OBSERVER_FILE.parent.mkdir(exist_ok=True)
-    with OBSERVER_FILE.open("w") as f:
+    target = path if path is not None else OBSERVER_FILE
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("w", encoding="utf-8") as f:
         json.dump(
             {
                 "latitude": location.latitude,
@@ -44,7 +51,8 @@ def save_observer(location: ObserverLocation) -> None:
         )
 
 
-def clear_observer() -> None:
+def clear_observer(path: Path | None = None) -> None:
     """Delete the saved observer file if it exists."""
-    if OBSERVER_FILE.exists():
-        OBSERVER_FILE.unlink()
+    target = path if path is not None else OBSERVER_FILE
+    if target.exists():
+        target.unlink()

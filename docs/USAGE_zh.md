@@ -3,15 +3,22 @@
 ## 快速启动
 
 ```bash
-# 进入 REPL 交互式环境
+# 统一交互式启动向导（Welcome -> UID 认证 -> 初始化 -> CLI/TUI 模式选择）
 acolibri
 
-# 或指定 UID
+# 指定 UID 预填启动流程（优先级：--uid > COLIBRI_UID 环境变量 > 页面输入）
 acolibri --uid "YOUR_UID"
 
-# 一次性命令（不进入 REPL）
+# 直接进入 CLI REPL 或全功能 Textual TUI 工作台
+acolibri --mode tui
+acolibri --mode cli
+acolibri tui
+acolibri repl
+
+# 一次性命令（交互与非交互环境均可直接执行）
 acolibri update --days 30
 acolibri stats
+acolibri tree
 acolibri list grb
 acolibri show "AC 2026pmm"
 ```
@@ -306,27 +313,46 @@ bg cancel
 
 ---
 
-## tui — Textual TUI（实验性）
+## tui — 全功能 Textual TUI 工作台
 
-启动终端的交互式图形界面（在子进程中运行）。
+可通过 `acolibri`（模式选择）、`acolibri tui`、`acolibri --mode tui` 直接启动，也可在 REPL 内通过子进程隔离启动：
 
 ```bash
-# 分类浏览界面
-tui schema
+# 直接进入全功能工作台（Dashboard）
+acolibri tui
+acolibri --mode tui
 
-# 统计浏览界面
-tui stats
-
-# 事件浏览界面
+# 在 REPL 内启动（支持全部工作区视图及旧别名）
+tui
+tui dashboard
+tui explorer
+tui search
+tui taxonomy     # 或旧别名：tui schema
+tui analytics    # 或旧别名：tui stats
+tui data
+tui observer
+tui tasks
+tui filters
+tui history
 tui list
 ```
 
-TUI 内快捷键：
-- `Tab` / `方向键` — 在面板间/内导航
-- `Enter` — 选中/展开
+TUI 包含 10 个核心功能区（Dashboard、真分页 Event Explorer、完整保真 Event Detail、支持 Cone Search 与 AND/OR/NOT 的 Scientific Search、Taxonomy & Catalog、Analytics、Data Management、Observer、Task Manager、Saved Filters、Session & History）及 Settings / Help。
+
+TUI 快捷键：
+- `F1` — 打开帮助与快捷键说明
+- `Ctrl+P` — 打开全局 Command Palette（模糊搜索功能动作）
+- `Ctrl+K` — 聚焦 Event Explorer 搜索框
+- `Tab` / `Shift+Tab` / `方向键` — 在控件与行间导航
+- `Enter` — 选中 / 打开完整事件详情
+- `Space` — 在 Event Explorer 中多选事件
+- `[` / `]` — 在 Event Explorer 中翻页
+- `b` / `i` — 折叠/展开左侧导航栏与右侧 Event Inspector（输入框聚焦时不触发）
 - `c` / `y` — 复制当前行
-- `a` — 复制全部（详情页）
-- `q` / `escape` — 返回 / 退出
+- `a` — 在 Event Detail 复制全部 `Event.display_fields()` 字段
+- `v` — 在 Event Detail 展开查看长文本/多行字段值
+- `g` — 在 Event Detail 切换原始顺序与分组视图
+- `q` / `Esc` — 返回 / 退出（文本输入焦点下不吞键）
 
 ---
 

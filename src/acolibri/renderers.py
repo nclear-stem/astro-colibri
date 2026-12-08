@@ -11,54 +11,11 @@ from rich.table import Table
 from rich.tree import Tree
 from rich.text import Text
 
-from .classifier import classify
+from ._analytics import build_classification_tree, compute_analytics
+from ._detail import FIELD_GROUPS as _FIELD_GROUPS
+from ._detail import URL_FIELDS as _URL_FIELDS
+from ._detail import build_event_detail
 from .models import Event
-
-_FIELD_GROUPS: dict[str, list[str]] = {
-    "Identification": [
-        "source_name", "identifier", "archive_id", "astro_colibri_id",
-        "discoverer_internal_name", "ivorn", "ivorn_history", "ivorn_time",
-        "trigger_id", "pkt_ser_num", "name",
-    ],
-    "Classification": [
-        "type", "classification", "broker", "broker_attributes",
-    ],
-    "Observatory": [
-        "observatory", "confidential_observatory", "instrument",
-    ],
-    "Coordinates": [
-        "ra", "dec", "err", "constellation", "slew",
-    ],
-    "Time": [
-        "time", "timestamp", "last_modified",
-    ],
-    "Distance & Redshift": [
-        "distance", "distance_error", "redshift", "dm", "sun_distance", "extinction_ebv",
-    ],
-    "Flux & Energy": [
-        "transient_flux", "transient_flux_band", "transient_flux_error", "transient_flux_units",
-        "energy", "energy_time_url",
-    ],
-    "Gravitational Waves": [
-        "gw_BBH", "gw_BNS", "gw_MassGap", "gw_NSBH", "gw_Noise",
-        "gw_contours", "gw_hasNS", "gw_hasSSM", "gw_pipeline",
-        "far", "signalness", "significance", "map_areas",
-    ],
-    "Links & References": [
-        "event_url", "event_display_url", "lc_url", "latest_lc_url", "longterm_lc_url",
-        "sed_url", "simbad_link", "image_urls", "url", "url_name",
-        "reference", "unistellar_deeplink",
-    ],
-    "Other": [
-        "assoc", "comment", "follow_up", "photometry", "Parameter",
-    ],
-}
-
-_URL_FIELDS = {
-    "event_url", "event_display_url", "lc_url", "latest_lc_url", "longterm_lc_url",
-    "sed_url", "simbad_link", "image_urls", "url", "unistellar_deeplink",
-    "energy_time_url",
-}
 
 
 def render_schema(
@@ -173,23 +130,16 @@ def render_event_table(console: Console, events: Iterable[Event], title: str | T
 
 def render_tree(console: Console, events: list[Event]) -> None:
     """Render a hierarchical tree of events grouped by type, subtype, and observatory."""
-    root = Tree("Universe")
-    groups = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
+    tree_data = build_classification_tree(events)
+    root = Tree(tree_data.label)
 
-    for event in events:
-        major, subtype, observatory = classify(event.raw)
-        groups[major][subtype][observatory].append(event)
-
-    for major in sorted(groups):
-        major_branch = root.add(major)
-
-        for subtype in sorted(groups[major]):
-            subtype_branch = major_branch.add(subtype)
-
-            for observatory in sorted(groups[major][subtype]):
-                observatory_branch = subtype_branch.add(observatory)
-
-                for event in groups[major][subtype][observatory]:
+    for major_node in tree_data.children:
+        major_branch = root.add(major_node.label)
+        for subtype_node in major_node.children:
+            subtype_branch = major_branch.add(subtype_node.label)
+            for obs_node in subtype_node.children:
+                observatory_branch = subtype_branch.add(obs_node.label)
+                for event in obs_node.events:
                     observatory_branch.add(event.name)
 
     console.print(root)
@@ -197,47 +147,22 @@ def render_tree(console: Console, events: list[Event]) -> None:
 
 def render_event_detail(console: Console, event: Event) -> None:
     """Render a detailed view of a single event with grouped fields."""
+    detail = build_event_detail(event)
     title = event.name or "Event"
     console.rule(f"[bold cyan]{title}")
 
-    fields = event.display_fields()
-    by_group: dict[str, list[tuple[str, str]]] = {}
-    ungrouped: list[tuple[str, str]] = []
-
-    all_grouped_fields = {f for group in _FIELD_GROUPS.values() for f in group}
-    for field, value in fields:
-        placed = False
-        for group_name, group_fields in _FIELD_GROUPS.items():
-            if field in group_fields:
-                by_group.setdefault(group_name, []).append((field, value))
-                placed = True
-                break
-        if not placed:
-            ungrouped.append((field, value))
-
-    for group_name in _FIELD_GROUPS:
-        entries = by_group.get(group_name)
-        if not entries:
-            continue
+    for group in detail.groups:
         table = Table(show_lines=False, box=None, expand=True, pad_edge=False)
         table.add_column("Field", style="cyan", no_wrap=True, width=26)
         table.add_column("Value", overflow="fold")
-        for field, value in entries:
-            if field in _URL_FIELDS:
+        for field, value in group.fields:
+            if field in detail.url_fields:
                 table.add_row(field, f"[link={value}]{value}[/link]")
             else:
                 table.add_row(field, value)
-        console.print(Panel(table, title=group_name, border_style="blue", padding=(0, 1)))
+        console.print(Panel(table, title=group.name, border_style="blue", padding=(0, 1)))
 
-    if ungrouped:
-        table = Table(show_lines=False, box=None, expand=True, pad_edge=False)
-        table.add_column("Field", style="cyan", no_wrap=True, width=26)
-        table.add_column("Value", overflow="fold")
-        for field, value in ungrouped:
-            table.add_row(field, value)
-        console.print(Panel(table, title="Other", border_style="blue", padding=(0, 1)))
-
-    total = len(fields)
+    total = len(detail.fields)
     console.print(f"[dim]{total} field{'s' if total != 1 else ''} displayed[/dim]")
 
 
@@ -282,80 +207,63 @@ def render_help(console: Console, commands: list[dict[str, str]]) -> None:
 
 def render_advanced_stats(console: Console, events: list[Event]) -> None:
     """Render detailed statistics including monthly breakdowns, distributions, and sky coverage."""
-    if not events:
+    report = compute_analytics(events)
+    if report.total == 0:
         console.print("[yellow]No cached events.[/yellow]")
         return
 
-    total = len(events)
-    type_counts = Counter(event.event_type for event in events)
-    obs_counts = Counter(event.observatory or "unknown" for event in events)
-    inst_counts = Counter(event.instrument or "unknown" for event in events)
-
-    times = [event.time for event in events if event.time]
-    classified = sum(1 for event in events if event.get("classification"))
-
-    coords = [
-        (event.get("ra"), event.get("dec"))
-        for event in events
-        if event.get("ra") and event.get("dec")
-    ]
-
     console.print(Panel(
-        f"[bold]Total events:[/bold] {total}  "
-        f"[bold]Classified:[/bold] {classified} ({classified * 100 // total}%)  "
-        f"[bold]With coordinates:[/bold] {len(coords)} ({len(coords) * 100 // total}%)",
+        f"[bold]Total events:[/bold] {report.total}  "
+        f"[bold]Classified:[/bold] {report.classified_count} ({report.classified_pct}%)  "
+        f"[bold]With coordinates:[/bold] {report.coord_count} ({report.coord_pct}%)",
         title="Summary", border_style="green",
     ))
 
-    monthly: Counter[str] = Counter()
-    for t in times:
-        monthly[t[:7]] += 1
     monthly_table = Table(title="Events per Month", title_style="bold")
     monthly_table.add_column("Month")
     monthly_table.add_column("Count", justify="right", style="cyan")
-    for month, count in monthly.most_common(12):
-        pct = count * 100 // total
-        bar = "█" * (pct // 5)
-        monthly_table.add_row(month, f"{count}  {bar}")
+    for row in report.monthly:
+        bar = "█" * (row.percent // 5)
+        monthly_table.add_row(row.label, f"{row.count}  {bar}")
 
     type_pct = Table(title="Type Distribution", title_style="bold")
     type_pct.add_column("Type")
     type_pct.add_column("Count", justify="right", style="cyan")
     type_pct.add_column("%", justify="right", style="green")
-    for t, c in type_counts.most_common():
-        type_pct.add_row(t, str(c), f"{c * 100 // total}%")
+    for row in report.types:
+        type_pct.add_row(row.label, str(row.count), f"{row.percent}%")
 
     obs_pct = Table(title="Observatory Distribution", title_style="bold")
     obs_pct.add_column("Observatory")
     obs_pct.add_column("Count", justify="right", style="cyan")
     obs_pct.add_column("%", justify="right", style="green")
-    for o, c in obs_counts.most_common(15):
-        obs_pct.add_row(o, str(c), f"{c * 100 // total}%")
+    for row in report.observatories:
+        obs_pct.add_row(row.label, str(row.count), f"{row.percent}%")
 
     inst_pct = Table(title="Instrument Distribution", title_style="bold")
     inst_pct.add_column("Instrument")
     inst_pct.add_column("Count", justify="right", style="cyan")
     inst_pct.add_column("%", justify="right", style="green")
-    for i, c in inst_counts.most_common(15):
-        inst_pct.add_row(i, str(c), f"{c * 100 // total}%")
+    for row in report.instruments:
+        inst_pct.add_row(row.label, str(row.count), f"{row.percent}%")
 
     console.print(Columns([monthly_table], expand=True))
     console.print(Columns([type_pct, obs_pct, inst_pct], equal=True, expand=True))
 
-    if coords:
-        ra_vals = [float(c[0]) for c in coords]
-        dec_vals = [float(c[1]) for c in coords]
-        sky = Panel(
-            f"[bold]RA range:[/bold] {min(ra_vals):.2f}° – {max(ra_vals):.2f}°  "
-            f"[bold]Dec range:[/bold] {min(dec_vals):.2f}° – {max(dec_vals):.2f}°  "
-            f"[dim]({len(coords)}/{total} events with coordinates)[/dim]",
+    if report.sky_coverage is not None:
+        sky = report.sky_coverage
+        console.print(Panel(
+            f"[bold]RA range:[/bold] {sky.ra_min:.2f}° – {sky.ra_max:.2f}°  "
+            f"[bold]Dec range:[/bold] {sky.dec_min:.2f}° – {sky.dec_max:.2f}°  "
+            f"[dim]({sky.event_count}/{report.total} events with coordinates)[/dim]",
             title="Sky Coverage", border_style="blue",
-        )
-        console.print(sky)
+        ))
 
-    if times:
-        console.print(f"[dim]Time range: {min(times)[:10]} to {max(times)[:10]}  "
-                      f"({(len(times))} events with timestamps)[/dim]")
+    if report.earliest_date and report.latest_date:
+        console.print(
+            f"[dim]Time range: {report.earliest_date} to {report.latest_date}  "
+            f"({report.timestamped_count} events with timestamps)[/dim]"
+        )
 
 
 def render_mode_hint(console: Console, mode: str) -> None:
