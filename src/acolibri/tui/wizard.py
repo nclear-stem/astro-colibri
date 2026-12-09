@@ -14,9 +14,10 @@ from textual.app import App, ComposeResult
 from textual.binding import Binding
 from textual.containers import Horizontal, Vertical, VerticalScroll
 from textual.screen import Screen
-from textual.widgets import Button, Footer, Input, Static
+from textual.widgets import Button, Footer, Input, RadioButton, RadioSet, Static
 
 from .. import __version__
+from .._redact import mask_uid
 from ..ports import ConnectionStatus, UidSource
 from ..startup import InitStep, StartupPhase, StartupSession, StepStatus
 from ..workspace import ValidationError, Workspace
@@ -39,6 +40,15 @@ class WelcomeScreen(Screen[None]):
         Binding("t", "cycle_banner_theme", "Switch Art", priority=False),
         Binding("escape", "exit_wizard", "Exit"),
     ]
+
+    def _wizard_session(self) -> StartupSession:
+        return self.app.session  # type: ignore[attr-defined]
+
+    @property
+    def _saved_quick_login(self) -> bool:
+        """True when the active UID comes from a locally remembered login."""
+        session = self._wizard_session()
+        return session.uid_source is UidSource.SAVED_LOCAL and bool(session.prefilled_uid)
 
     def compose(self) -> ComposeResult:
         """Render the full-screen terminal splash page with randomly chosen animated banner."""
@@ -65,8 +75,20 @@ class WelcomeScreen(Screen[None]):
                     "through a unified CLI and interactive TUI workbench.",
                     id="welcome-desc",
                 )
+                if self._saved_quick_login:
+                    yield Static(
+                        f"[green]● Saved login on this machine ({mask_uid(self._wizard_session().prefilled_uid)})[/green]  "
+                        "[dim]Continue signs in automatically.[/dim]",
+                        id="welcome-saved-login",
+                    )
                 with Horizontal(classes="wizard-actions wizard-actions-center"):
-                    yield Button("Continue  →", id="btn-continue", variant="primary")
+                    yield Button(
+                        "Sign In  →" if self._saved_quick_login else "Continue  →",
+                        id="btn-continue",
+                        variant="primary",
+                    )
+                    if self._saved_quick_login:
+                        yield Button("Use Another UID", id="btn-welcome-other-uid", variant="default")
                     yield Button("Switch Art (T)", id="btn-welcome-theme", variant="default")
                     yield Button("Exit", id="btn-welcome-exit", variant="default")
         yield Footer()
@@ -79,6 +101,8 @@ class WelcomeScreen(Screen[None]):
         """Handle Continue, Switch Art, or Exit button clicks."""
         if event.button.id == "btn-continue":
             self.action_continue()
+        elif event.button.id == "btn-welcome-other-uid":
+            self._open_credentials(auto_submit=False, clear_prefill=True)
         elif event.button.id == "btn-welcome-theme":
             self.action_cycle_banner_theme()
         elif event.button.id == "btn-welcome-exit":
@@ -95,11 +119,14 @@ class WelcomeScreen(Screen[None]):
         )
 
     def action_continue(self) -> None:
-        """Advance to Screen 02 (API Credentials)."""
+        """Advance to Screen 02 (auto sign-in when a saved local login exists)."""
+        self._open_credentials(auto_submit=self._saved_quick_login)
+
+    def _open_credentials(self, *, auto_submit: bool, clear_prefill: bool = False) -> None:
         wizard: StartupWizardApp = self.app  # type: ignore[assignment]
         if wizard.session.phase in (StartupPhase.START, StartupPhase.WELCOME):
             wizard.session.advance_welcome()
-        self.app.push_screen(CredentialsScreen())
+        self.app.push_screen(CredentialsScreen(auto_submit=auto_submit, clear_prefill=clear_prefill))
 
     def action_exit_wizard(self) -> None:
         """Cancel startup and exit cleanly."""
@@ -115,19 +142,25 @@ class CredentialsScreen(Screen[None]):
         Binding("escape", "go_back", "Back"),
     ]
 
-    def __init__(self) -> None:
+    def __init__(self, *, auto_submit: bool = False, clear_prefill: bool = False) -> None:
         super().__init__()
         self._validating = False
+        self._auto_submit = auto_submit
+        self._clear_prefill = clear_prefill
 
     def compose(self) -> ComposeResult:
         """Render the API Credentials form and inline status controls."""
         wizard: StartupWizardApp = self.app  # type: ignore[assignment]
         session = wizard.session
+        has_saved = session.has_saved_login
+        prefill = "" if self._clear_prefill else (session.prefilled_uid or "")
         source_hint = ""
         if session.uid_source is UidSource.ENV:
             source_hint = "[cyan]● Using COLIBRI_UID from environment[/cyan]"
         elif session.uid_source is UidSource.CLI_ARG:
             source_hint = "[cyan]● Prefilled from --uid command-line option[/cyan]"
+        elif session.uid_source is UidSource.SAVED_LOCAL and not self._clear_prefill:
+            source_hint = "[green]● Using saved login on this machine[/green]"
         else:
             source_hint = "[dim]Enter your personal Astro-COLIBRI UID (obtainable from astro-colibri.science).[/dim]"
 
@@ -141,21 +174,44 @@ class CredentialsScreen(Screen[None]):
                 yield Static("[bold]Connect to Astro-COLIBRI[/bold]", classes="screen-heading")
                 yield Static(
                     "Astro-COLIBRI authenticates API requests using your personal UID "
-                    "(COLIBRI_UID). Your UID is kept in memory only and never written to logs.",
+                    "(COLIBRI_UID). Your UID is never written to session logs or command history.",
                     classes="screen-help",
                 )
                 yield Static(source_hint, id="uid-source-hint")
                 with Horizontal(id="uid-row"):
                     yield Input(
-                        value=session.prefilled_uid or "",
+                        value=prefill,
                         password=True,
                         placeholder="Astro-COLIBRI UID",
                         id="uid-input",
                     )
                     yield Button("Show", id="btn-toggle-uid", variant="default")
+                with RadioSet(id="login-mode"):
+                    yield RadioButton(
+                        "One-time (session only)",
+                        value=not has_saved,
+                        id="login-once",
+                    )
+                    yield RadioButton(
+                        "Remember on this machine",
+                        value=has_saved,
+                        id="login-remember",
+                    )
+                yield Static(
+                    "[dim]One-time forgets the saved login after sign-in.[/dim]"
+                    if has_saved
+                    else "[dim]Remembered login: data/.credentials.json (git-ignored, 0600).[/dim]",
+                    id="login-mode-help",
+                )
                 yield Static("", id="uid-status")
                 with Horizontal(classes="wizard-actions", id="uid-primary-actions"):
                     yield Button("Connect / Validate", id="btn-connect", variant="primary")
+                    yield Button(
+                        "Forget Saved Login",
+                        id="btn-forget-login",
+                        variant="error",
+                        classes="" if has_saved else "hidden",
+                    )
                     yield Button("Back", id="btn-cred-back", variant="default")
                     yield Button("Exit", id="btn-cred-exit", variant="default")
                 with Horizontal(classes="wizard-actions hidden", id="uid-offline-actions"):
@@ -165,8 +221,32 @@ class CredentialsScreen(Screen[None]):
         yield Footer()
 
     def on_mount(self) -> None:
-        """Focus the UID input field."""
+        """Focus the UID input field, or auto sign-in with a saved local login."""
         self.query_one("#uid-input", Input).focus()
+        if self._auto_submit and self.query_one("#uid-input", Input).value.strip():
+            self._start_validation()
+
+    def _remember_selected(self) -> bool:
+        """Return True when 'Keep me logged in on this machine' is selected."""
+        return bool(self.query_one("#login-remember", RadioButton).value)
+
+    def _forget_saved_login(self) -> None:
+        """Delete the saved local login and reset the form to one-time mode."""
+        wizard: StartupWizardApp = self.app  # type: ignore[assignment]
+        deleted = wizard.session.clear_saved_login()
+        inp = self.query_one("#uid-input", Input)
+        inp.value = ""
+        self.query_one("#login-once", RadioButton).value = True
+        self.query_one("#btn-forget-login", Button).add_class("hidden")
+        self.query_one("#uid-source-hint", Static).update(
+            "[dim]Enter your personal Astro-COLIBRI UID (obtainable from astro-colibri.science).[/dim]"
+        )
+        self.query_one("#uid-status", Static).update(
+            "[green]Saved login removed from this machine.[/green]"
+            if deleted
+            else "[yellow]No saved login found on this machine.[/yellow]"
+        )
+        inp.focus()
 
     def on_input_submitted(self, event: Input.Submitted) -> None:
         """Submit validation when pressing Enter in the UID input."""
@@ -182,6 +262,8 @@ class CredentialsScreen(Screen[None]):
             event.button.label = "Show" if inp.password else "Hide"
         elif btn == "btn-connect" or btn == "btn-retry":
             self._start_validation()
+        elif btn == "btn-forget-login":
+            self._forget_saved_login()
         elif btn == "btn-continue-offline":
             self._enter_offline()
         elif btn == "btn-cred-back":
@@ -205,6 +287,7 @@ class CredentialsScreen(Screen[None]):
     def _set_busy(self, busy: bool) -> None:
         """Disable/enable input and submit buttons while validating."""
         self._validating = busy
+        self.query_one("#login-mode", RadioSet).disabled = busy
         self.query_one("#uid-input", Input).disabled = busy
         self.query_one("#btn-connect", Button).disabled = busy
         self.query_one("#btn-retry", Button).disabled = busy
@@ -227,14 +310,21 @@ class CredentialsScreen(Screen[None]):
 
         self._set_busy(True)
         status_widget.update("[bold yellow]◌ Validating UID against Astro-COLIBRI...[/bold yellow]")
-        self._run_validate_worker(uid_val)
+        self._run_validate_worker(uid_val, self._remember_selected())
 
     @work(thread=True, exclusive=True)
-    def _run_validate_worker(self, uid_val: str) -> None:
+    def _run_validate_worker(self, uid_val: str, remember: bool = False) -> None:
         """Run ``StartupSession.submit_uid`` off the UI thread."""
         wizard: StartupWizardApp = self.app  # type: ignore[assignment]
         try:
-            conn = wizard.session.submit_uid(uid_val)
+            conn = wizard.session.submit_uid(uid_val, remember=remember)
+            if (
+                conn.status is ConnectionStatus.CONNECTED
+                and not remember
+                and wizard.session.has_saved_login
+            ):
+                wizard.session.clear_saved_login()
+                conn = wizard.session.connection
             self.app.call_from_thread(self._on_validation_done, conn, None)
         except ValidationError as exc:
             self.app.call_from_thread(self._on_validation_done, None, str(exc))
@@ -257,7 +347,10 @@ class CredentialsScreen(Screen[None]):
             return
 
         if conn.status is ConnectionStatus.CONNECTED:
-            status_widget.update("[bold green]● Connected — Astro-COLIBRI UID verified.[/bold green]")
+            saved_note = " Login saved on this machine." if conn.uid_persisted else " One-time login (not saved)."
+            status_widget.update(
+                f"[bold green]● Connected — Astro-COLIBRI UID verified.[/bold green][dim]{saved_note}[/dim]"
+            )
             self.app.push_screen(InitializationScreen())
             return
 
@@ -586,7 +679,7 @@ class StartupWizardApp(App[tuple[Workspace, Literal["cli", "tui"]] | None]):
 
     #uid-row {
         height: auto;
-        margin-bottom: 1;
+        margin-bottom: 0;
     }
 
     #uid-input {
@@ -596,6 +689,33 @@ class StartupWizardApp(App[tuple[Workspace, Literal["cli", "tui"]] | None]):
 
     #uid-status {
         min-height: 1;
+        margin-bottom: 1;
+    }
+
+    #login-mode {
+        width: 100%;
+        height: 1;
+        layout: horizontal;
+        border: none;
+        padding: 0;
+        background: transparent;
+    }
+
+    #login-mode RadioButton {
+        width: auto;
+        height: 1;
+        padding: 0 2 0 0;
+        border: none;
+        background: transparent;
+    }
+
+    #login-mode-help {
+        margin-bottom: 0;
+    }
+
+    #welcome-saved-login {
+        width: 100%;
+        text-align: center;
         margin-bottom: 1;
     }
 

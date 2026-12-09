@@ -39,10 +39,10 @@ full-screen startup flow and equal CLI REPL / full-featured Textual TUI interfac
 
 <!-- Badges -->
 ![Python](https://img.shields.io/badge/python-3.12+-blue)
-![Tests](https://img.shields.io/badge/tests-57%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-65%20passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**Version:** 0.3.0 (UI Redesign) | **Python:** 3.12+ | **Tests:** 57/57 passing
+**Version:** 0.3.0 (UI Redesign) | **Python:** 3.12+ | **Tests:** 65/65 passing
 
 ---
 
@@ -59,7 +59,12 @@ cd astro-colibri
 pip install -e .
 
 # 3. Launch unified full-screen startup wizard (Welcome -> UID -> Init -> Mode Selection)
+#    On the credentials screen choose "One-time (session only)" or "Remember on this machine".
+#    With a remembered login, the next launch signs in straight from the Welcome screen.
 acolibri
+
+# Forget the remembered login on this machine
+acolibri logout
 
 # Pre-fill UID or jump directly into CLI REPL / full TUI workbench
 acolibri --uid "YOUR_UID"
@@ -101,6 +106,7 @@ acolibri show "<event-name>"
 | `log` / `history` | View session log or browse saved logs |
 | `help` / `?` | List all commands with descriptions |
 | `quit` | Exit the REPL |
+| `logout` | Forget the remembered login on this machine |
 
 > See [docs/USAGE_en.md](docs/USAGE_en.md) or [docs/USAGE_zh.md](docs/USAGE_zh.md) for detailed examples of every command.
 
@@ -116,6 +122,7 @@ acolibri show "<event-name>"
 | **Rendering** | Rich tables, panels, statistics (monthly bars, percentages, sky coverage), ASCII banner |
 | **Export** | XML (`ElementTree` + prettified), JSON, filtered export, batch save |
 | **Startup** | Full-screen 4-step wizard with randomly selected multi-theme animated ASCII banners (`Constellation Lettering` & `Particle Rain Lettering`, toggleable via `T`), masked UID credentials, 6-step real initialization, CLI/TUI mode selection, 4-state online/offline semantics, non-TTY safe |
+| **Login** | Choose **One-time** (UID kept in memory only) or **Remember on this machine** (verified UID saved to git-ignored `data/.credentials.json`, owner-only `0600`). Remembered logins sign in from the Welcome screen and are reused by `--mode`, `repl`, `tui` and `update`. Forget via the credentials screen, TUI Settings, REPL `logout`, or `acolibri logout`. UID precedence: `--uid` > `COLIBRI_UID` > remembered login |
 | **TUI** | Full Textual 8.x workbench: 10 workspace sections + Settings/Help, 3-panel paginated Event Explorer (no 50/200 cap) + live Event Inspector, 100%-fidelity `Event.display_fields()` Event Detail, Command Palette (`Ctrl+P`), responsive 3-tier layout |
 | **API** | Sync + async HTTP, cone search, UID validation, background tasks |
 | **Persistence** | Cache JSON, session logs (`.json` + `.log`), saved filters, observer location |
@@ -150,7 +157,7 @@ astro-colibri/
 │   ├── _paths.py         # Path resolution (DATA_DIR, PROJECT_ROOT)
 │   ├── __init__.py       # Package init (__version__)
 │   └── __main__.py       # python -m entry point
-├── tests/                # 57 unit & Textual Pilot tests (all passing)
+├── tests/                # 65 unit & Textual Pilot tests (all passing)
 ├── docs/                 # Bilingual documentation & screenshots (welcome, welcome_rain, tui, repl)
 ├── data/                 # Runtime data (cache, logs, filters)
 ├── Makefile              # install / test / lint / typecheck / clean
@@ -178,7 +185,7 @@ astro-colibri/
 
 ```bash
 make install-dev     # Install with dev dependencies (pytest, ruff)
-make test            # Run all 57 unit & TUI Pilot tests
+make test            # Run all 65 unit & TUI Pilot tests
 make lint            # Code style check (ruff)
 make typecheck       # Type annotation check (mypy)
 make clean           # Remove build artifacts
@@ -203,6 +210,6 @@ make clean           # Remove build artifacts
 
 - **`src/` layout** (PEP 517/518) — standard modern Python packaging
 - **Shared deep core** — `StartupSession` and `Workspace` power CLI, REPL, and TUI equally with a single source of truth for analytics, filters, pagination, and `Event.display_fields()` detail rendering
-- **Isolated external boundaries** — HTTP, clipboard, and process-mode launch ports defined in `ports.py`, tested end-to-end across 57 unit & Textual Pilot tests
+- **Isolated external boundaries** — HTTP, clipboard, and process-mode launch ports defined in `ports.py`, tested end-to-end across 65 unit & Textual Pilot tests
 - **TUI subprocess isolation** — launched from REPL via `os.forkpty()` with SIGWINCH forwarding to prevent terminal hangs
 - **Zero-disruption persistence** — keeps existing JSON cache, session logs, saved filters, and HTTP client fully compatible

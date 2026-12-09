@@ -12,6 +12,8 @@ build/
 .mypy_cache/
 .ruff_cache/
 data/.repl_history
+data/.credentials.json
+data/credentials.json
 data/cache.json
 data/session_*.json
 data/session_*.log

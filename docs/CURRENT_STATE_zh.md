@@ -32,7 +32,7 @@ Astro-Colibri 现已升级为具备全屏统一启动流程（带随机多主题
 
 ## 测试
 
-**57 项测试全部通过**（实测环境：conda `acolibri`，Python 3.12.14，pytest 9.1.1）：
+**65 项测试全部通过**（实测环境：conda `acolibri`，Python 3.12.14，pytest 9.1.1）：
 
 | 测试文件 | 测试数 | 覆盖范围 |
 |---------|--------|----------|
@@ -44,6 +44,7 @@ Astro-Colibri 现已升级为具备全屏统一启动流程（带随机多主题
 | `tests/test_event_detail_fidelity.py` | 3 | 宽/中/窄三档响应式布局、260 条事件真分页与详情返回上下文保持、100% `Event.display_fields()` 字段保真与分组双射、单行与全量复制 |
 | `tests/test_workspace_core.py` | 5 | Analytics 与 CLI `render_advanced_stats()` 口径一致、AND/OR/NOT 与旧扁平 `saved_filters.json` 双向兼容、Cone Search 校验与非空更新缓存、后台任务协作取消/完成/冲突、Observer 校验、文件覆盖保护、UID 脱敏与 `.repl_history` 保护 |
 | `tests/test_tui_workflows.py` | 3 | 端到端 Textual Pilot 工作流：Scientific Search、Taxonomy、Analytics、Data Management、Observer、Task Manager、Saved Filters、Session & History、Command Palette（`Ctrl+P`）、Settings、Help（`F1`）及焦点安全快捷键 |
+| `tests/test_login_persistence.py` | 8 | 单次登录与保留本机登录：0600 原子写入、UID 优先级（`--uid` > 环境变量 > 本机保存）、仅保存验证通过的 UID（被拒绝/离线一律不落盘）、欢迎页一键 Sign In、向导/Workspace/`acolibri logout` 清除、`--mode` 与 `update` 复用保存登录 |
 
 说明：当前 conda `acolibri` 环境中未安装 `ruff` 与 `mypy`；已执行 `python -m compileall` 语法校验并通过。
 
@@ -51,6 +52,7 @@ Astro-Colibri 现已升级为具备全屏统一启动流程（带随机多主题
 
 ## 已知限制
 
+- 保留本机登录的 `data/.credentials.json` 为明文 JSON，仅由 `0600` 权限与 `.gitignore` 保护，未接入系统钥匙串；公用电脑请使用单次登录。
 - 后台任务取消沿用原有**拉取后协作取消**机制（拉取完成后丢弃结果不写缓存，不强行中断在途 HTTP 连接）；底层网络与取消机制重构属于下一阶段。
 - 剪贴板沿用现有 `pbcopy` 实现，在缺少 `pbcopy` 的平台会安全降级提示不可用。
 - 本地缓存与会话日志继续使用 `data/` 下 JSON 格式（SQLite 迁移、索引与 HTTP 连接池留待性能阶段）。

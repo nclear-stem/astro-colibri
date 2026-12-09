@@ -99,6 +99,7 @@ class LaunchEnv:
 
     is_tty: bool
     env_uid: str | None
+    saved_uid: str | None = None
 
 
 @dataclass(frozen=True)
@@ -120,6 +121,7 @@ NON_INTERACTIVE_NOTICE = (
     "  acolibri list [TYPE] [--limit N]\n"
     "  acolibri show <EVENT_NAME>\n"
     "  acolibri schema\n"
+    "  acolibri logout\n"
     "  acolibri help\n"
     "Run in an interactive terminal for `acolibri`, `acolibri --mode cli`, `acolibri --mode tui`, "
     "`acolibri repl`, or `acolibri tui`."
@@ -129,12 +131,15 @@ NON_INTERACTIVE_NOTICE = (
 def resolve_uid_precedence(
     cli_uid: str | None,
     env_uid: str | None,
+    saved_uid: str | None = None,
 ) -> tuple[str | None, UidSource]:
-    """Resolve UID source precedence: explicit ``--uid`` > ``COLIBRI_UID`` env > none."""
+    """Resolve UID precedence: ``--uid`` > ``COLIBRI_UID`` env > saved local login > none."""
     if cli_uid and cli_uid.strip():
         return cli_uid.strip(), UidSource.CLI_ARG
     if env_uid and env_uid.strip():
         return env_uid.strip(), UidSource.ENV
+    if saved_uid and saved_uid.strip():
+        return saved_uid.strip(), UidSource.SAVED_LOCAL
     return None, UidSource.NONE
 
 
@@ -146,7 +151,7 @@ def resolve_launch_plan(
     env: LaunchEnv,
 ) -> LaunchPlan:
     """Determine startup routing without touching network or terminal state."""
-    prefilled, source = resolve_uid_precedence(uid, env.env_uid)
+    prefilled, source = resolve_uid_precedence(uid, env.env_uid, env.saved_uid)
 
     if has_subcommand:
         return LaunchPlan(action="one_shot", prefilled_uid=prefilled, uid_source=source)
@@ -207,6 +212,7 @@ class StartupSession:
         data_dir: Path = DATA_DIR,
         cli_uid: str | None = None,
         env_uid: str | None = None,
+        saved_uid: str | None = None,
         taxonomy_path: Path | None = None,
         plugins_dir: Path | None = None,
     ) -> None:
@@ -217,7 +223,10 @@ class StartupSession:
         self._taxonomy_path = taxonomy_path
         self._plugins_dir = plugins_dir
 
-        prefilled, source = resolve_uid_precedence(cli_uid, env_uid)
+        resolved_saved = (
+            saved_uid if saved_uid is not None else storage.load_saved_uid(data_dir=self._data_dir)
+        )
+        prefilled, source = resolve_uid_precedence(cli_uid, env_uid, resolved_saved)
         self._prefilled_uid: str | None = prefilled
         self._uid: str | None = prefilled
         self._uid_source: UidSource = source
@@ -260,6 +269,11 @@ class StartupSession:
         return self._workspace
 
     @property
+    def has_saved_login(self) -> bool:
+        """Return True when a locally remembered UID exists in ``data_dir``."""
+        return storage.has_saved_uid(data_dir=self._data_dir)
+
+    @property
     def connection(self) -> ConnectionState:
         """Return a safe, masked connection summary."""
         return ConnectionState(
@@ -268,6 +282,7 @@ class StartupSession:
             uid_masked=mask_uid(self._uid),
             message=self._connection_message,
             cache_event_count=self._cache_check.event_count if self._cache_check else 0,
+            uid_persisted=self.has_saved_login,
         )
 
     def advance_welcome(self) -> StartupPhase:
@@ -282,10 +297,13 @@ class StartupSession:
         uid: str | None = None,
         *,
         source: UidSource | None = None,
+        remember: bool = False,
     ) -> ConnectionState:
         """Validate *uid* against Astro-COLIBRI and transition strictly to the truthful state.
 
-        Never collapses ``UNREACHABLE`` into ``CONNECTED``.
+        Never collapses ``UNREACHABLE`` into ``CONNECTED``. When *remember* is True,
+        persists the verified UID locally with 0600 permissions; rejected or unverified
+        (offline) UIDs are never written to disk.
         """
         if self._phase is StartupPhase.UID_VALIDATING:
             raise InvalidTransitionError("UID validation is already in progress.")
@@ -316,6 +334,11 @@ class StartupSession:
         safe_msg = redact_uid(check.message, cleaned)
 
         if check.status is ApiCheckStatus.VERIFIED:
+            if remember:
+                storage.save_uid(cleaned, data_dir=self._data_dir)
+                self._prefilled_uid = cleaned
+                if source is None and resolved_source not in (UidSource.CLI_ARG, UidSource.ENV):
+                    self._uid_source = UidSource.SAVED_LOCAL
             self._connection_status = ConnectionStatus.CONNECTED
             self._connection_message = safe_msg or "UID verified with Astro-COLIBRI."
             self._phase = StartupPhase.UID_VERIFIED
@@ -331,11 +354,16 @@ class StartupSession:
         self._phase = StartupPhase.API_UNAVAILABLE
         self._phase = StartupPhase.LOCAL_CACHE_CHECK
         self._cache_check = inspect_local_cache(self._data_dir)
+        remember_note = (
+            " Local login was not saved while offline."
+            if remember
+            else ""
+        )
         if self._cache_check.is_usable:
             self._connection_status = ConnectionStatus.OFFLINE_CACHED
             self._connection_message = (
                 f"API unreachable; local cache available ({self._cache_check.event_count} events). "
-                "Remote fetch, update, and cone search are unavailable offline."
+                f"Remote fetch, update, and cone search are unavailable offline.{remember_note}"
             )
             self._phase = StartupPhase.CACHE_AVAILABLE
         else:
@@ -343,10 +371,19 @@ class StartupSession:
             detail = f" ({self._cache_check.error})" if self._cache_check.error else ""
             self._connection_message = (
                 f"API unreachable and no usable local cache found{detail}. "
-                "Remote operations cannot run until connectivity is restored."
+                f"Remote operations cannot run until connectivity is restored.{remember_note}"
             )
             self._phase = StartupPhase.NO_CACHE
         return self.connection
+
+    def clear_saved_login(self) -> bool:
+        """Delete the locally saved UID file and clear prefilled saved-local state."""
+        deleted = storage.clear_saved_uid(data_dir=self._data_dir)
+        if self._uid_source is UidSource.SAVED_LOCAL:
+            self._prefilled_uid = None
+            # Keep an already-entered in-memory UID for this session (one-time login).
+            self._uid_source = UidSource.INPUT if self._uid else UidSource.NONE
+        return deleted
 
     def continue_offline(self) -> StartupPhase:
         """Enter offline initialization when local cache is verified usable."""
@@ -560,7 +597,8 @@ class StartupSession:
         """Helper for direct launches (``--mode``, ``acolibri tui``, one-shot commands)."""
         resolved_env_uid = os.getenv("COLIBRI_UID") if env_uid is None else env_uid
         if not validate:
-            resolved_uid, source = resolve_uid_precedence(uid, resolved_env_uid)
+            resolved_saved = storage.load_saved_uid(data_dir=data_dir)
+            resolved_uid, source = resolve_uid_precedence(uid, resolved_env_uid, resolved_saved)
             ws = Workspace(
                 client=client,
                 clipboard=clipboard,

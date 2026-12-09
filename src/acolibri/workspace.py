@@ -102,6 +102,7 @@ class ConnectionState:
     uid_masked: str
     message: str
     cache_event_count: int = 0
+    uid_persisted: bool = False
 
     @property
     def remote_available(self) -> bool:
@@ -479,6 +480,7 @@ class Workspace:
                 uid_masked=mask_uid(self._uid),
                 message=self._connection_message,
                 cache_event_count=len(self._events),
+                uid_persisted=storage.has_saved_uid(self._data_dir),
             )
             return WorkspaceSnapshot(
                 version=__version__,
@@ -536,18 +538,35 @@ class Workspace:
         self._notify()
         return self.snapshot()
 
-    def reconnect(self, uid: str | None = None, *, source: UidSource | None = None) -> ConnectionState:
-        """Re-validate the active or newly supplied UID against the Astro-COLIBRI API."""
+    def reconnect(
+        self,
+        uid: str | None = None,
+        *,
+        source: UidSource | None = None,
+        remember: bool = False,
+    ) -> ConnectionState:
+        """Re-validate the active or newly supplied UID against the Astro-COLIBRI API.
+
+        When *remember* is True and the API verifies the UID, persist it locally
+        with owner-only (0600) permissions for future launches.
+        """
         candidate = (uid if uid is not None else self._uid) or ""
         cleaned = candidate.strip()
         if not cleaned:
             raise ValidationError("Please enter a non-empty Astro-COLIBRI UID.", field="uid")
 
         check = self._client.validate_uid(cleaned)
+        saved_local = False
+        if check.status is ApiCheckStatus.VERIFIED and remember:
+            storage.save_uid(cleaned, data_dir=self._data_dir)
+            saved_local = True
+
         with self._lock:
             self._uid = cleaned
             if source is not None:
                 self._uid_source = source
+            elif saved_local:
+                self._uid_source = UidSource.SAVED_LOCAL
             elif uid is not None:
                 self._uid_source = UidSource.INPUT
 
@@ -564,14 +583,30 @@ class Workspace:
                 )
                 self._connection_message = self._redact(check.message)
 
+        detail = self._connection_message
+        if saved_local:
+            detail = f"{detail} (saved on this machine)" if detail else "Saved on this machine"
         self.record(
             "action",
             f"reconnect ({self._connection_status.value})",
             mode="settings",
-            details=self._connection_message,
+            details=detail,
         )
         self._notify()
         return self.snapshot().connection
+
+    def clear_saved_login(self) -> bool:
+        """Remove any locally remembered Astro-COLIBRI login credential on this machine."""
+        deleted = storage.clear_saved_uid(data_dir=self._data_dir)
+        if deleted:
+            self.record(
+                "action",
+                "auth logout",
+                mode="settings",
+                details="Cleared saved local login credential",
+            )
+            self._notify()
+        return deleted
 
     # ── Event Browsing & 100%-Fidelity Detail ─────────────────────────────────
 

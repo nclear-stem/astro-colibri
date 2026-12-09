@@ -37,10 +37,10 @@
 
 <!-- 状态徽章 -->
 ![Python](https://img.shields.io/badge/python-3.12+-blue)
-![Tests](https://img.shields.io/badge/tests-57%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-65%20passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**版本:** 0.3.0 (UI 重设计) | **Python:** 3.12+ | **测试:** 57/57 全部通过
+**版本:** 0.3.0 (UI 重设计) | **Python:** 3.12+ | **测试:** 65/65 全部通过
 
 ---
 
@@ -57,7 +57,12 @@ cd astro-colibri
 pip install -e .
 
 # 3. 启动全屏统一向导（Welcome -> UID 认证 -> 初始化 -> CLI / TUI 模式选择）
+#    在凭据页可选「单次登录（One-time）」或「保留本机登录（Remember on this machine）」
+#    保留本机登录后，下次启动在欢迎页直接 Sign In，无需重新输入 UID
 acolibri
+
+# 清除本机保存的登录
+acolibri logout
 
 # 预填 UID 或直入 CLI REPL / 全功能 TUI 工作台
 acolibri --uid "YOUR_UID"
@@ -99,6 +104,7 @@ acolibri show "<event-name>"
 | `log` / `history` | 查看会话日志或浏览历史日志 |
 | `help` / `?` | 列出所有命令及说明 |
 | `quit` | 退出 REPL |
+| `logout` | 清除本机保存的登录 |
 
 > 每个命令的详细用法见 [docs/USAGE_zh.md](docs/USAGE_zh.md) 或 [docs/USAGE_en.md](docs/USAGE_en.md)。
 
@@ -114,6 +120,7 @@ acolibri show "<event-name>"
 | **渲染** | Rich 表格、面板、统计图表（月度柱状图、百分比、天区覆盖）、ASCII 横幅 |
 | **导出** | XML（`ElementTree` + 美化）、JSON、筛选后导出、批量保存 |
 | **启动流程** | 全屏 4 步交互式启动向导：每次启动随机展示多主题动态 ASCII 横幅（`Constellation Lettering` 星空连线 / `Particle Rain Lettering` 粒子雨，按 `T` 可实时切换）、可遮蔽 UID 凭据、6 步真实初始化、CLI/TUI 平等模式选择；严格区分在线/离线带缓存/离线无缓存/UID 被拒绝 4 态，非 TTY 环境不挂起 |
+| **登录方式** | 可选 **单次登录**（UID 仅保存在当前会话内存）或 **保留本机登录**（验证通过的 UID 保存到已 git-ignore 的 `data/.credentials.json`，权限 `0600`）。保留登录后可在欢迎页一键 Sign In，并被 `--mode`、`repl`、`tui`、`update` 复用；可在凭据页、TUI Settings、REPL `logout` 或 `acolibri logout` 清除。UID 优先级：`--uid` > `COLIBRI_UID` > 本机保存登录 |
 | **TUI** | Textual 8.x 全功能工作台：10 个核心功能区 + Settings/Help、三栏真分页 Event Explorer（移除 50/200 截断）+ 右侧实时 Event Inspector、100% 保留 `Event.display_fields()` 的 Event Detail、Command Palette（`Ctrl+P`）、三档响应式布局 |
 | **API** | 同步 + 异步 HTTP、锥形搜索、UID 验证、后台任务 |
 | **持久化** | JSON 缓存、会话日志（`.json` + `.log`）、已保存筛选、观测站位置 |
@@ -148,7 +155,7 @@ astro-colibri/
 │   ├── _paths.py         # 路径解析（DATA_DIR、PROJECT_ROOT）
 │   ├── __init__.py       # 包初始化（__version__）
 │   └── __main__.py       # python -m 入口
-├── tests/                # 57 个单元与 Textual Pilot 测试（全部通过）
+├── tests/                # 65 个单元与 Textual Pilot 测试（全部通过）
 ├── docs/                 # 双语文档与界面截图（welcome / welcome_rain / tui / repl）
 ├── data/                 # 运行时数据（缓存、日志、筛选）
 ├── Makefile              # install / test / lint / typecheck / clean
@@ -176,7 +183,7 @@ astro-colibri/
 
 ```bash
 make install-dev     # 安装开发依赖（pytest、ruff）
-make test            # 运行全部 57 个单元与 TUI Pilot 测试
+make test            # 运行全部 65 个单元与 TUI Pilot 测试
 make lint            # 代码风格检查（ruff）
 make typecheck       # 类型注释检查（mypy）
 make clean           # 清理构建产物
@@ -201,6 +208,6 @@ make clean           # 清理构建产物
 
 - **`src/` 布局**（PEP 517/518）— 标准现代 Python 打包
 - **共享深核心** — `StartupSession` 与 `Workspace` 平等驱动 CLI、REPL 与 TUI，统计、筛选、分页与 `Event.display_fields()` 详情渲染保持单一事实来源
-- **清晰外部边界** — HTTP、剪贴板与模式启动端口集中在 `ports.py`，由 57 个单元与 Textual Pilot 测试端到端覆盖
+- **清晰外部边界** — HTTP、剪贴板与模式启动端口集中在 `ports.py`，由 65 个单元与 Textual Pilot 测试端到端覆盖
 - **TUI 子进程隔离** — 从 REPL 启动时通过 `os.forkpty()` 隔离运行并转发 SIGWINCH，避免终端挂死
 - **零破坏持久化** — 完全兼容原有 JSON 缓存、会话日志、已保存筛选文件与 HTTP 客户端

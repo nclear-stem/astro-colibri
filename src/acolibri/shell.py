@@ -38,14 +38,17 @@ from .renderers import (
     render_type_list,
 )
 from .storage import (
+    clear_saved_uid,
     delete_saved_filter,
     list_session_logs,
     load,
+    load_saved_uid,
     load_session_log,
     load_saved_filters,
     save,
     save_filter,
     save_session_log,
+    save_uid,
 )
 from .taxonomy import taxonomy
 from ._paths import DATA_DIR
@@ -94,7 +97,7 @@ class AstroShell:
 
     def _build_completers(self) -> dict[str, WordCompleter]:
         """Build tab-completion word lists for each shell mode."""
-        acolibri_words = ["schema", "stats", "list", "tree", "show", "update", "filter", "export", "save", "cone-search", "observer", "query", "bg", "tui", "log", "history", "quit", "help", "?"]
+        acolibri_words = ["schema", "stats", "list", "tree", "show", "update", "filter", "export", "save", "cone-search", "observer", "query", "bg", "tui", "log", "history", "logout", "quit", "help", "?"]
         schema_words = ["back", "exit", "refresh"] + acolibri_words
         stats_words = ["back", "exit", "refresh"] + acolibri_words
         list_words = ["back", "exit", "refresh", "j", "down", "next", "k", "up", "prev", "open", "show"] + acolibri_words
@@ -173,10 +176,12 @@ class AstroShell:
                 render_status(self.console, "UID validated successfully")
             return True
 
-        uid = self.uid or os.getenv("COLIBRI_UID")
+        uid = self.uid or os.getenv("COLIBRI_UID") or load_saved_uid(data_dir=self._data_dir)
+        entered_interactively = False
 
         while not uid:
             uid = self.console.input("Astro-Colibri UID: ").strip()
+            entered_interactively = True
 
             if uid.lower() == "quit":
                 return False
@@ -193,11 +198,19 @@ class AstroShell:
                     render_status(self.console, message, "yellow")
                 else:
                     render_status(self.console, "UID validated successfully")
+                    if entered_interactively:
+                        remember = self.console.input(
+                            "Remember login on this machine? [y/N]: "
+                        ).strip().lower()
+                        if remember in ("y", "yes"):
+                            save_uid(uid, data_dir=self._data_dir)
+                            render_status(self.console, "Saved local login (0600 permissions).")
 
                 return True
 
             render_error(self.console, message)
             uid = self.console.input("Astro-Colibri UID: ").strip()
+            entered_interactively = True
 
             if uid.lower() == "quit":
                 return False
@@ -306,6 +319,10 @@ class AstroShell:
 
         if command == "query":
             self.handle_query(args)
+            return
+
+        if command == "logout":
+            self.handle_logout()
             return
 
         self.invalid(command)
@@ -1249,6 +1266,18 @@ class AstroShell:
             self.console.print(f"  [cyan]{path.name}[/cyan]")
 
         self.console.print("[dim]Use: log --load <filename> to view a saved log.[/dim]")
+
+    def handle_logout(self) -> None:
+        """Clear any locally saved Astro-COLIBRI login credential on this machine."""
+        cleared = (
+            self.workspace.clear_saved_login()
+            if self.workspace is not None
+            else clear_saved_uid(data_dir=self._data_dir)
+        )
+        if cleared:
+            render_status(self.console, "Cleared saved local Astro-COLIBRI login.")
+        else:
+            render_status(self.console, "No saved local login found on this machine.", "yellow")
 
     def handle_quit(self) -> None:
         """Prompt to save the session log, then exit the REPL loop."""

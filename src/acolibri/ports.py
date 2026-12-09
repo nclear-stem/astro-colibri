@@ -47,6 +47,7 @@ class UidSource(StrEnum):
 
     CLI_ARG = "cli_arg"
     ENV = "env"
+    SAVED_LOCAL = "saved_local"
     INPUT = "input"
     NONE = "none"
 

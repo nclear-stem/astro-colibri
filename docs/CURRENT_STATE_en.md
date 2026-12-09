@@ -32,7 +32,7 @@ No HTTP client rewrite, SQLite migration, or performance-specific refactor was p
 
 ## Tests
 
-**57 tests, all passing** (verified in conda env `acolibri`, Python 3.12.14, pytest 9.1.1):
+**65 tests, all passing** (verified in conda env `acolibri`, Python 3.12.14, pytest 9.1.1):
 
 | Test File | Tests | Coverage |
 |-----------|-------|----------|
@@ -44,6 +44,7 @@ No HTTP client rewrite, SQLite migration, or performance-specific refactor was p
 | `tests/test_event_detail_fidelity.py` | 3 | 3-tier responsive layout, >200 event pagination & context retention, 100% `Event.display_fields()` fidelity, grouped bijection, Copy Row & Copy All |
 | `tests/test_workspace_core.py` | 5 | Analytics CLI/TUI parity, AND/OR/NOT + legacy `saved_filters.json` compatibility, Cone Search validation/cache update, cooperative background task cancel/completion/conflict, observer validation, overwrite protection, UID log redaction & `.repl_history` safety |
 | `tests/test_tui_workflows.py` | 3 | End-to-end Textual Pilot workflows across Scientific Search, Taxonomy, Analytics, Data Management, Observer, Task Manager, Saved Filters, Session & History, Command Palette (`Ctrl+P`), Settings, Help (`F1`), and focus-safe keybindings |
+| `tests/test_login_persistence.py` | 8 | One-time vs. remembered login: 0600 atomic credential storage, UID precedence (`--uid` > env > saved), only verified UIDs persisted (never rejected/offline), quick sign-in from Welcome, forget/logout via wizard, Workspace, and `acolibri logout`, saved login reused by `--mode` and `update` |
 
 Note: `ruff` and `mypy` are not installed in the `acolibri` conda environment; syntax/AST checks were run via `python -m compileall`.
 
@@ -51,6 +52,7 @@ Note: `ruff` and `mypy` are not installed in the `acolibri` conda environment; s
 
 ## Known Limitations
 
+- The remembered login (`data/.credentials.json`) is stored as plain JSON protected by owner-only `0600` permissions and `.gitignore`, not by the OS keychain. Use One-time login on shared machines.
 - Background task cancellation remains cooperative (post-fetch discard) because underlying `client.py` HTTP transport was intentionally left unchanged in this phase.
 - Clipboard uses existing `pbcopy` integration (gracefully reports unavailable if `pbcopy` is absent).
 - Local persistence remains JSON-based under `data/` (SQLite/indexing and HTTP pooling are deferred to the performance phase).

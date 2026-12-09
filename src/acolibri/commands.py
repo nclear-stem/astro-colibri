@@ -89,4 +89,9 @@ COMMANDS = [
         "usage": "query --type TYPE [--obs OBS] [--instrument INST] [--export FORMAT] [--output FILE]",
         "description": "Run a scientific query: filter cached events and optionally export the results.",
     },
+    {
+        "name": "logout",
+        "usage": "logout",
+        "description": "Clear the locally saved Astro-COLIBRI login credential from this machine.",
+    },
 ]

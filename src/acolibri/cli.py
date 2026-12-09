@@ -30,6 +30,7 @@ from .ports import (
     ModeLauncherPort,
     PbcopyClipboardAdapter,
     ProcessModeLauncher,
+    UidSource,
 )
 from .renderers import (
     render_event_detail,
@@ -40,7 +41,7 @@ from .renderers import (
     render_type_list,
 )
 from .startup import LaunchEnv, StartupSession, resolve_launch_plan
-from .storage import load, save
+from .storage import clear_saved_uid, load, load_saved_uid, save
 from .taxonomy import taxonomy
 from .util import find_event
 
@@ -77,6 +78,7 @@ def default_dependencies(active_console: Console | None = None) -> AppDependenci
         env=LaunchEnv(
             is_tty=bool(sys.stdin.isatty() and sys.stdout.isatty()),
             env_uid=os.getenv("COLIBRI_UID"),
+            saved_uid=load_saved_uid(data_dir=DATA_DIR),
         ),
         console=active_console or console,
     )
@@ -116,6 +118,21 @@ def _direct_launch(
             deps.console.print(f"[yellow]{conn.message}[/yellow]")
             session.continue_offline()
             workspace = session.initialize()
+        elif conn.status is ConnectionStatus.UID_REJECTED and session.uid_source is UidSource.SAVED_LOCAL:
+            deps.console.print(f"[yellow]{conn.message} Opening credentials screen...[/yellow]")
+            result = deps.launcher.run_startup_wizard(
+                session,
+                skip_welcome=True,
+                target_mode=target_mode,
+            )
+            if result is None:
+                return
+            workspace, chosen = result
+            if chosen == "tui":
+                deps.launcher.launch_tui(workspace, initial_section=initial_section, isolate_subprocess=False)
+            else:
+                deps.launcher.launch_cli(workspace, deps.console)
+            return
         else:
             deps.console.print(f"[red]{conn.message}[/red]")
             raise typer.Exit(1)
@@ -203,7 +220,7 @@ def create_cli_app(deps: AppDependencies | None = None) -> typer.Typer:
     ) -> None:
         """Fetch latest events from the API and persist them to the local cache."""
         d = _deps()
-        effective_uid = uid or d.env.env_uid
+        effective_uid = uid or d.env.env_uid or d.env.saved_uid or load_saved_uid(data_dir=d.data_dir)
         try:
             events = d.client.fetch_latest(
                 days=days,
@@ -271,6 +288,15 @@ def create_cli_app(deps: AppDependencies | None = None) -> typer.Typer:
         """Render schema categories as independent panels."""
         d = _deps()
         render_schema(d.console, taxonomy.get_schema(_cached_events(d)))
+
+    @cli_app.command()
+    def logout() -> None:
+        """Clear the locally saved Astro-COLIBRI login credential on this machine."""
+        d = _deps()
+        if clear_saved_uid(data_dir=d.data_dir):
+            d.console.print("[green]Cleared saved local Astro-COLIBRI login.[/green]")
+        else:
+            d.console.print("[yellow]No saved local login found on this machine.[/yellow]")
 
     @cli_app.command("help")
     def help_command() -> None:
