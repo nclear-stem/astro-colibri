@@ -9,6 +9,13 @@ from ._legacy import (
 )
 from .app import AstroTUIApp
 from .screens.event_detail import EventDetailScreen
+from .theme import (
+    ASTRO_DARK_THEME,
+    ASTRO_GLASS_THEME,
+    DEFAULT_TUI_THEME,
+    THEME_CYCLE,
+    install_themes,
+)
 from .wizard import (
     CredentialsScreen,
     InitializationScreen,
@@ -18,8 +25,11 @@ from .wizard import (
 )
 
 __all__ = [
+    "ASTRO_DARK_THEME",
+    "ASTRO_GLASS_THEME",
     "AstroTUIApp",
     "CredentialsScreen",
+    "DEFAULT_TUI_THEME",
     "EventDetailScreen",
     "EventListScreen",
     "InitializationScreen",
@@ -28,6 +38,8 @@ __all__ = [
     "SchemaScreen",
     "StartupWizardApp",
     "StatsScreen",
+    "THEME_CYCLE",
     "WelcomeScreen",
     "_copy",
+    "install_themes",
 ]

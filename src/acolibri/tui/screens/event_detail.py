@@ -42,7 +42,7 @@ class EventDetailScreen(Screen[None]):
     #detail-header-bar {
         height: auto;
         padding: 1 2;
-        border-bottom: solid $primary;
+        border-bottom: solid $secondary;
         background: $surface;
     }
 
@@ -58,8 +58,12 @@ class EventDetailScreen(Screen[None]):
 
     #event-detail-table {
         height: 1fr;
-        border: solid $primary;
+        border: round $secondary;
         margin: 0 1;
+    }
+
+    #event-detail-table:focus {
+        border: round $primary;
     }
 
     #detail-status {

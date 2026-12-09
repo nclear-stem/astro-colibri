@@ -47,6 +47,10 @@ class CommandPaletteModal(ModalScreen[None]):
         padding: 1 2;
     }
 
+    #palette-dialog:ansi {
+        background: ansi_default;
+    }
+
     #palette-title {
         margin-bottom: 1;
     }
@@ -58,7 +62,7 @@ class CommandPaletteModal(ModalScreen[None]):
     #palette-results {
         height: auto;
         max-height: 14;
-        border: solid $secondary;
+        border: round $secondary;
     }
 
     #palette-results ListItem {

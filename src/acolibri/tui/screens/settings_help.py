@@ -14,6 +14,7 @@ from ... import __version__
 from ...commands import COMMANDS
 from ...ports import ConnectionStatus
 from ...workspace import ValidationError, Workspace, WorkspaceSnapshot
+from ..theme import theme_display_label
 
 
 def _dependency_versions() -> list[tuple[str, str]]:
@@ -44,8 +45,9 @@ class SettingsPane(VerticalScroll):
         yield Static("", id="settings-conn-card", classes="info-panel")
 
         yield Static("[bold]Appearance[/bold]", classes="section-subtitle")
+        yield Static("", id="settings-theme-status")
         with Horizontal(classes="form-actions"):
-            yield Button("Toggle Default / High-Contrast Theme", id="btn-settings-theme", variant="default")
+            yield Button("Cycle Theme (Glass / Dark / ANSI)", id="btn-settings-theme", variant="default")
             yield Button("Reload Local Cache", id="btn-settings-reload", variant="default")
 
         yield Static("[bold]Reconnect / Update Astro-COLIBRI UID[/bold]", classes="section-subtitle")
@@ -73,7 +75,17 @@ class SettingsPane(VerticalScroll):
             tbl.add_row(pkg, ver)
         snap = self._ws().snapshot()
         self.query_one("#settings-remember-login", Checkbox).value = snap.connection.uid_persisted
+        self.refresh_theme_indicator()
         self.refresh_from_snapshot(snap)
+
+    def refresh_theme_indicator(self) -> None:
+        """Display the currently active TUI theme."""
+        active = self.app.theme
+        label = theme_display_label(active)
+        self.query_one("#settings-theme-status", Static).update(
+            f"[dim]Active theme:[/dim] [bold cyan]{label}[/bold cyan] [dim]({active}) — "
+            "Frosted Glass uses native terminal transparency.[/dim]"
+        )
 
     def refresh_from_snapshot(self, snap: WorkspaceSnapshot) -> None:
         conn = snap.connection

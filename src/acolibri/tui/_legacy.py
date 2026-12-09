@@ -13,6 +13,7 @@ from textual.widgets import DataTable, Footer, Header, Label, ListItem, ListView
 
 from ..models import Event
 from ..taxonomy import taxonomy
+from .theme import GLASS_SURFACE_CSS, install_themes
 
 
 def _copy(text: str) -> None:
@@ -23,7 +24,9 @@ def _copy(text: str) -> None:
 class AstroTUIApp(App):
     """Main TUI application routing to the configured screen."""
 
-    CSS = """
+    CSS = (
+        GLASS_SURFACE_CSS
+        + """
     Screen {
         layout: vertical;
     }
@@ -110,10 +113,12 @@ class AstroTUIApp(App):
         padding: 0 2;
     }
     """
+    )
 
     def __init__(self, events: list[Event] | None = None, mode: str = "schema", workspace=None):
         """Initialize the app with events (or workspace) and display mode."""
         super().__init__()
+        install_themes(self)
         if events is None and workspace is not None:
             events = list(workspace.query_events(page_size=None).items)
         self._events = events or []

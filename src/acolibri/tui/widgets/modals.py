@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from textual.app import ComposeResult
 from textual.binding import Binding
-from textual.containers import Center, Horizontal, Vertical, VerticalScroll
+from textual.containers import Horizontal, Vertical, VerticalScroll
 from textual.screen import ModalScreen
 from textual.widgets import Button, Static
 
@@ -30,6 +30,10 @@ class ConfirmModal(ModalScreen[bool]):
         border: round $warning;
         background: $surface;
         padding: 1 2;
+    }
+
+    #confirm-dialog:ansi {
+        background: ansi_default;
     }
 
     #confirm-title {
@@ -58,13 +62,12 @@ class ConfirmModal(ModalScreen[bool]):
 
     def compose(self) -> ComposeResult:
         """Render the modal confirmation card."""
-        with Center():
-            with Vertical(id="confirm-dialog"):
-                yield Static(f"[bold yellow]{self._title}[/bold yellow]", id="confirm-title")
-                yield Static(self._message, id="confirm-message")
-                with Horizontal(id="confirm-buttons"):
-                    yield Button("Cancel", id="btn-confirm-no", variant="default")
-                    yield Button(self._confirm_label, id="btn-confirm-yes", variant="warning")
+        with Vertical(id="confirm-dialog"):
+            yield Static(f"[bold yellow]{self._title}[/bold yellow]", id="confirm-title")
+            yield Static(self._message, id="confirm-message")
+            with Horizontal(id="confirm-buttons"):
+                yield Button("Cancel", id="btn-confirm-no", variant="default")
+                yield Button(self._confirm_label, id="btn-confirm-yes", variant="warning")
 
     def on_mount(self) -> None:
         """Focus Cancel by default to prevent accidental destructive confirmation."""
@@ -106,9 +109,13 @@ class LongValueModal(ModalScreen[None]):
         padding: 1 2;
     }
 
+    #long-value-dialog:ansi {
+        background: ansi_default;
+    }
+
     #long-value-scroll {
         height: 1fr;
-        border: solid $secondary;
+        border: round $secondary;
         padding: 1;
         margin: 1 0;
     }

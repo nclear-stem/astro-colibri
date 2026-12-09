@@ -299,9 +299,9 @@ PALETTE_ACTIONS: tuple[TuiActionSpec, ...] = (
     ),
     TuiActionSpec(
         id="action.toggle_theme",
-        title="Toggle High-Contrast / Default Theme",
+        title="Cycle Theme (Frosted Glass / Dark / ANSI)",
         group="action",
-        keywords=("theme", "contrast", "dark", "ansi"),
+        keywords=("theme", "glass", "transparent", "contrast", "dark", "ansi"),
         action_name="toggle_theme",
     ),
     TuiActionSpec(

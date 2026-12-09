@@ -43,6 +43,7 @@ from .screens.scientific_search import ScientificSearchPane
 from .screens.settings_help import HelpPane, SettingsPane
 from .screens.task_manager import TaskManagerPane
 from .screens.taxonomy import TaxonomyPane
+from .theme import GLASS_SURFACE_CSS, install_themes, next_theme
 from .widgets.event_inspector import EventInspectorPanel
 from .widgets.status_bar import BottomStatusBar, TopStatusBar
 
@@ -61,7 +62,9 @@ class AstroTUIApp(App[None]):
         Binding("q", "request_quit", "Quit", priority=False),
     ]
 
-    CSS = """
+    CSS = (
+        GLASS_SURFACE_CSS
+        + """
     Screen {
         layout: vertical;
     }
@@ -71,7 +74,7 @@ class AstroTUIApp(App[None]):
         height: 2;
         background: $panel;
         color: $text;
-        border-bottom: solid $primary;
+        border-bottom: solid $secondary;
     }
 
     #bottom-status-bar {
@@ -79,7 +82,7 @@ class AstroTUIApp(App[None]):
         height: 2;
         background: $panel;
         color: $text;
-        border-top: solid $primary;
+        border-top: solid $secondary;
     }
 
     #workspace-body {
@@ -90,7 +93,7 @@ class AstroTUIApp(App[None]):
     #sidebar {
         width: 24;
         height: 1fr;
-        border-right: solid $primary;
+        border-right: solid $secondary;
         background: $surface;
         padding: 0 0 1 0;
     }
@@ -140,7 +143,7 @@ class AstroTUIApp(App[None]):
     #event-inspector {
         width: 34;
         height: 1fr;
-        border-left: solid $primary;
+        border-left: solid $secondary;
         background: $surface;
         padding: 1;
     }
@@ -173,7 +176,7 @@ class AstroTUIApp(App[None]):
     }
 
     .info-panel {
-        border: solid $secondary;
+        border: round $secondary;
         padding: 1;
         margin: 1 0;
     }
@@ -242,15 +245,24 @@ class AstroTUIApp(App[None]):
         margin-bottom: 1;
     }
 
+    .filter-banner:ansi {
+        background: ansi_default;
+        border-left: thick $primary;
+    }
+
     .empty-banner {
-        border: solid $warning;
+        border: round $warning;
         padding: 1 2;
         margin: 1 0;
     }
 
     #explorer-table {
         height: 1fr;
-        border: solid $primary;
+        border: round $secondary;
+    }
+
+    #explorer-table:focus {
+        border: round $primary;
     }
 
     #explorer-pager {
@@ -396,6 +408,7 @@ class AstroTUIApp(App[None]):
         display: none;
     }
     """
+    )
 
     def __init__(
         self,
@@ -405,6 +418,7 @@ class AstroTUIApp(App[None]):
     ) -> None:
         """Initialize the workspace TUI (compatible with legacy ``(events, mode)`` callers)."""
         super().__init__()
+        install_themes(self)
         if workspace is not None:
             self.workspace = workspace
         else:
@@ -416,7 +430,6 @@ class AstroTUIApp(App[None]):
         self._ui_thread_id: int | None = None
         self._unsubscribe = None
         self._syncing_nav = False
-        self._high_contrast = False
 
     def compose(self) -> ComposeResult:
         """Compose the global status bars, sidebar navigation, main switcher, and inspector."""
@@ -673,10 +686,13 @@ class AstroTUIApp(App[None]):
         self._apply_responsive_layout(self.size.width)
 
     def action_toggle_theme(self) -> None:
-        """Switch between default dark theme and terminal-compatible ANSI high-contrast theme."""
-        self._high_contrast = not self._high_contrast
-        self.theme = "ansi-dark" if self._high_contrast else "textual-dark"
-        label = "ANSI High-Contrast" if self._high_contrast else "Default Dark"
+        """Cycle between Frosted Glass (transparent), Deep Space Dark, and ANSI High-Contrast."""
+        theme_name, label = next_theme(self.theme)
+        self.theme = theme_name
+        for pane in self.query("#pane-settings"):
+            update_theme = getattr(pane, "refresh_theme_indicator", None)
+            if callable(update_theme):
+                update_theme()
         self.query_one("#bottom-status-bar", BottomStatusBar).set_feedback(f"Theme: {label}")
         self.notify(f"Switched theme to {label}")
 

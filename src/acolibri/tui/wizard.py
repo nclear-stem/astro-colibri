@@ -21,6 +21,7 @@ from .._redact import mask_uid
 from ..ports import ConnectionStatus, UidSource
 from ..startup import InitStep, StartupPhase, StartupSession, StepStatus
 from ..workspace import ValidationError, Workspace
+from .theme import GLASS_SURFACE_CSS, install_themes
 from .widgets.animated_banner import AnimatedBanner
 
 _STEP_BADGES: dict[StepStatus, str] = {
@@ -607,7 +608,9 @@ class StartupWizardApp(App[tuple[Workspace, Literal["cli", "tui"]] | None]):
 
     TITLE = "Astro-Colibri"
     ENABLE_COMMAND_PALETTE = False
-    CSS = """
+    CSS = (
+        GLASS_SURFACE_CSS
+        + """
     Screen {
         layout: vertical;
     }
@@ -617,14 +620,14 @@ class StartupWizardApp(App[tuple[Workspace, Literal["cli", "tui"]] | None]):
         height: 2;
         background: $panel;
         color: $text;
-        border-bottom: solid $primary;
+        border-bottom: solid $secondary;
         padding: 0 1;
     }
 
     .wizard-stage {
         width: 100%;
         height: 1fr;
-        border: round $primary;
+        border: round $secondary;
         padding: 1 3;
         align: center middle;
     }
@@ -736,7 +739,7 @@ class StartupWizardApp(App[tuple[Workspace, Literal["cli", "tui"]] | None]):
 
     #init-steps-list {
         height: auto;
-        border: solid $secondary;
+        border: round $secondary;
         padding: 1 2;
         margin-bottom: 1;
     }
@@ -768,7 +771,7 @@ class StartupWizardApp(App[tuple[Workspace, Literal["cli", "tui"]] | None]):
     .mode-option {
         width: 1fr;
         height: auto;
-        border: solid $secondary;
+        border: round $secondary;
         padding: 1 2;
         margin-right: 1;
     }
@@ -782,6 +785,7 @@ class StartupWizardApp(App[tuple[Workspace, Literal["cli", "tui"]] | None]):
         display: none;
     }
     """
+    )
 
     def __init__(
         self,
@@ -792,6 +796,7 @@ class StartupWizardApp(App[tuple[Workspace, Literal["cli", "tui"]] | None]):
     ) -> None:
         """Initialize the wizard bound to *session*."""
         super().__init__()
+        install_themes(self)
         self.session = session
         self.skip_welcome = skip_welcome
         self.target_mode = target_mode
